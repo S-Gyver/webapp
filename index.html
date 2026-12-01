@@ -253,6 +253,21 @@
       box-shadow: 0 8px 18px rgba(88, 86, 214, 0.28);
     }
 
+    .btn-week3 .menu-icon {
+      background: linear-gradient(180deg, #FF9F0A 0%, #FF5E3A 100%);
+      box-shadow: 0 8px 18px rgba(255, 94, 58, 0.28);
+    }
+
+    #lessonsView .menu-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 860px) {
+      #lessonsView .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .btn-code .menu-icon {
       background: linear-gradient(180deg, #4CD964 0%, #34C759 100%);
       box-shadow: 0 8px 18px rgba(52, 199, 89, 0.28);
@@ -321,6 +336,11 @@
     .menu-badge-corner.badge-accent {
       background: rgba(88, 86, 214, 0.12);
       color: var(--ios-indigo);
+    }
+
+    .menu-badge-corner.badge-week3 {
+      background: rgba(255, 149, 0, 0.14);
+      color: #C93400;
     }
 
     /* ===== Footer ===== */
@@ -438,7 +458,7 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 2: หน้ารายการบทเรียน (เลือกรอบ Week 1, 2) ==================== -->
+    <!-- ==================== VIEW 2: หน้ารายการบทเรียน (เลือกรอบ Week 1, 2, 3) ==================== -->
     <div id="lessonsView" class="view-panel" style="display: none;">
       <div class="view-header-bar">
         <button type="button" class="back-btn" onclick="navigateTo('main')">
@@ -479,7 +499,22 @@
           <div class="menu-content">
             <span class="menu-badge-corner badge-accent">Week 2</span>
             <div class="menu-title">บทเรียน Week 2</div>
-            <div class="menu-desc">ก้าวสู่ Full Stack Junior: แต่งสี ฮีโร่ RoV และจัดกึ่งกลางด้วย CSS</div>
+            <div class="menu-desc">ก้าวสู่ Full Stack Junior: รู้จัก 4 เสาหลักเว็บแอป และเลือกฮีโร่ RoV ประจำตัว</div>
+          </div>
+        </a>
+
+        <!-- Week 3 -->
+        <a href="week3.html" class="menu-btn btn-week3">
+          <div class="menu-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="menu-content">
+            <span class="menu-badge-corner badge-week3">Week 3</span>
+            <div class="menu-title">บทเรียน Week 3</div>
+            <div class="menu-desc">ลงมือสร้างเว็บฮีโร่ RoV: แท็กเปิด-ปิด, แต่งสีด้วย &lt;style&gt; &amp; class และแทรกรูปภาพ</div>
           </div>
         </a>
       </div>

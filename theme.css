@@ -1685,3 +1685,7 @@ html[data-theme="dark"] .m1-rule-banner code {
   background: #1C1C1E;
   color: #E5B4FF;
 }
+html[data-theme="dark"] .menu-badge-corner.badge-week3 {
+  background: rgba(255, 159, 10, 0.2);
+  color: #FFD60A;
+}
