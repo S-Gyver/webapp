@@ -1620,6 +1620,13 @@ html[data-theme="dark"] .preview-step-badge {
 }
 
 /* ===== Slide 7: HTML Opening/Closing Tags Dark Mode (M.1 Edition) ===== */
+html[data-theme="dark"] .m1-tag-def-bar {
+  background: rgba(255, 159, 10, 0.16);
+  border-color: rgba(255, 159, 10, 0.42);
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .m1-tag-def-bar b { color: #FFD60A; }
+html[data-theme="dark"] .m1-tag-def-bar code { background: #1C1C1E; color: #64D2FF; }
 html[data-theme="dark"] :is(.m1-hero-formula, .m1-card) {
   background: #242426;
   border-color: rgba(84, 84, 88, 0.6);

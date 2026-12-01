@@ -998,10 +998,37 @@
     .m1-tag-wrap {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       flex: 1;
       min-height: 0;
       width: 100%;
+    }
+
+    .m1-tag-def-bar {
+      background: rgba(255, 149, 0, 0.11);
+      border: 1.5px solid rgba(255, 149, 0, 0.3);
+      border-radius: 16px;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ios-label);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .m1-tag-def-bar b { color: #C93400; }
+    .m1-tag-def-bar code {
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      background: #FFFFFF;
+      padding: 1px 7px;
+      border-radius: 6px;
+      color: #0066D6;
+      font-weight: 900;
     }
 
     /* Top Giant Formula Banner */
@@ -1009,7 +1036,7 @@
       background: var(--ios-grouped);
       border: 0.5px solid rgba(0, 0, 0, 0.06);
       border-radius: 22px;
-      padding: 18px 24px;
+      padding: 14px 20px;
       display: grid;
       grid-template-columns: 1fr auto 1.15fr auto 1fr;
       align-items: center;
@@ -1998,6 +2025,13 @@
         </div>
 
         <div class="m1-tag-wrap">
+          <!-- ความหมายและหน้าที่ของแท็กแบบสั้น กระชับ (ม.1) -->
+          <div class="m1-tag-def-bar">
+            <span>🏷️ <b>แท็ก (Tag) คือ</b> ป้ายคำสั่งที่อยู่ใน <code>&lt; &gt;</code></span>
+            <span style="opacity:0.4;">|</span>
+            <span><b>มีหน้าที่:</b> บอกหน้าเว็บว่าตรงนี้คืออะไร (เช่น หัวข้อใหญ่ ข้อความ หรือรูปภาพ)</span>
+          </div>
+
           <!-- แถวบน: สูตรจำตัวใหญ่เต็มตา -->
           <div class="m1-hero-formula">
             <div class="m1-formula-part is-open">
