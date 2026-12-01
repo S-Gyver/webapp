@@ -1689,3 +1689,27 @@ html[data-theme="dark"] .menu-badge-corner.badge-week3 {
   background: rgba(255, 159, 10, 0.2);
   color: #FFD60A;
 }
+
+/* ===== Week 3 Animated Cover Slide Dark Mode ===== */
+html[data-theme="dark"] .w3-tag-hero-stage {
+  background: rgba(28, 28, 30, 0.88);
+  border-color: rgba(84, 84, 88, 0.7);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] .w3-tag-bracket.open {
+  background: rgba(10, 132, 255, 0.22);
+  color: #64D2FF;
+  border-color: rgba(100, 210, 255, 0.45);
+}
+html[data-theme="dark"] .w3-tag-bracket.close {
+  background: rgba(255, 69, 58, 0.2);
+  color: #FF6961;
+  border-color: rgba(255, 105, 97, 0.45);
+}
+html[data-theme="dark"] .w3-road-card {
+  background: #242426;
+  border-color: rgba(84, 84, 88, 0.6);
+}
+html[data-theme="dark"] .w3-road-card:hover {
+  background: #2C2C2E;
+}

@@ -1581,6 +1581,202 @@
     @media (min-width: 1600px) {
       .slide { max-width: 1440px; max-height: min(840px, calc(100vh - 150px)); }
     }
+
+    /* ===== WEEK 3 COVER SLIDE: ANIMATED <> </> TAG STAGE ===== */
+    .w3-cover-wrap {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 40px 22px;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .w3-float-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .w3-float-tag {
+      position: absolute;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      font-weight: 900;
+      border-radius: 14px;
+      padding: 6px 14px;
+      opacity: 0.22;
+      user-select: none;
+      animation: w3FloatDrift 6.5s ease-in-out infinite;
+    }
+
+    .w3-float-tag.f1 { top: 10%; left: 6%;  font-size: 24px; color: #007AFF; background: rgba(0, 122, 255, 0.12); animation-delay: 0s; }
+    .w3-float-tag.f2 { top: 13%; right: 7%; font-size: 26px; color: #FF3B30; background: rgba(255, 59, 48, 0.12); animation-delay: -1.8s; }
+    .w3-float-tag.f3 { bottom: 26%; left: 5%; font-size: 19px; color: #5856D6; background: rgba(88, 86, 214, 0.12); animation-delay: -3.1s; }
+    .w3-float-tag.f4 { bottom: 28%; right: 6%; font-size: 20px; color: #34C759; background: rgba(52, 199, 89, 0.13); animation-delay: -4.4s; }
+
+    @keyframes w3FloatDrift {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50%      { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    .w3-cover-z {
+      position: relative;
+      z-index: 2;
+    }
+
+    .w3-tag-hero-stage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 26px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(60, 60, 67, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 122, 255, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .w3-tag-hero-stage:hover {
+      transform: scale(1.02);
+    }
+
+    .w3-tag-bracket {
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      font-size: clamp(28px, 3.8vw, 46px);
+      font-weight: 900;
+      padding: 8px 18px;
+      border-radius: 18px;
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      line-height: 1.1;
+    }
+
+    .w3-tag-bracket.open {
+      background: linear-gradient(135deg, rgba(0, 122, 255, 0.16), rgba(56, 155, 255, 0.1));
+      color: #0066D6;
+      border: 2px solid rgba(0, 122, 255, 0.42);
+      animation: w3BracketLeft 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    .w3-tag-bracket.close {
+      background: linear-gradient(135deg, rgba(255, 59, 48, 0.15), rgba(255, 149, 0, 0.12));
+      color: #D70015;
+      border: 2px solid rgba(255, 59, 48, 0.42);
+      animation: w3BracketRight 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    .w3-slash-pulse {
+      display: inline-block;
+      background: #FF3B30;
+      color: #FFFFFF;
+      padding: 0 7px;
+      border-radius: 9px;
+      margin: 0 2px;
+      animation: w3SlashPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes w3BracketLeft {
+      0%, 100% { transform: translateX(0px); }
+      35%      { transform: translateX(-8px); }
+      65%      { transform: translateX(2px); }
+    }
+
+    @keyframes w3BracketRight {
+      0%, 100% { transform: translateX(0px); }
+      35%      { transform: translateX(8px); }
+      65%      { transform: translateX(-2px); }
+    }
+
+    @keyframes w3SlashPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.45); }
+      50%      { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(255, 59, 48, 0); }
+    }
+
+    .w3-tag-middle {
+      font-size: clamp(24px, 3.2vw, 38px);
+      font-weight: 900;
+      color: var(--ios-label);
+      min-width: 170px;
+      padding: 4px 10px;
+      animation: w3MiddlePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes w3MiddlePop {
+      0%   { opacity: 0; transform: scale(0.82) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .w3-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 920px;
+      margin-top: 6px;
+    }
+
+    .w3-road-card {
+      background: var(--ios-grouped);
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      border-radius: 18px;
+      padding: 15px 18px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .w3-road-card:hover {
+      transform: translateY(-3px);
+      background: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    .w3-road-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      color: #FFFFFF;
+      font-family: 'Cascadia Mono', 'Consolas', monospace;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .w3-road-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ios-label);
+      margin-bottom: 2px;
+    }
+
+    .w3-road-sub {
+      font-size: 13px;
+      color: var(--ios-secondary);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 820px) {
+      .w3-roadmap-grid { grid-template-columns: 1fr; }
+      .w3-tag-hero-stage { flex-wrap: wrap; padding: 14px; gap: 8px; }
+      .w3-float-tag { display: none; }
+    }
   </style>
   <!-- ระบบสลับโหมด มืด / สว่าง (iOS Theme) -->
   <link rel="stylesheet" href="theme.css">
@@ -1592,7 +1788,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <a href="index.html" class="top-btn" title="กลับหน้าแรก">← <span class="btn-text-hide">หน้าแรก</span></a>
-      <span class="slide-title-indicator" id="slideCounterText">สไลด์ 1 / 6</span>
+      <span class="slide-title-indicator" id="slideCounterText">สไลด์ 1 / 7</span>
     </div>
     <div class="topbar-right">
       <a href="week2.html" class="top-btn top-btn-blue" title="ดูบทเรียนสัปดาห์ที่ 2">W02 <span class="btn-text-hide">Week 2</span></a>
@@ -1604,9 +1800,69 @@
   <!-- พื้นที่สไลด์ (Stage) -->
   <main class="slide-stage">
     <!-- ==========================================
-         สไลด์ที่ 7 (ใหม่): แท็กเปิด - แท็กปิด (ฉบับเข้าใจง่าย ม.1)
+         สไลด์ที่ 1 (หน้าปก Week 3): แอนิเมชันแท็ก <> </>
     ========================================== -->
     <section class="slide active">
+      <div class="glow-orb-1" style="background: radial-gradient(circle, rgba(255,149,0,0.18) 0%, transparent 70%);"></div>
+      <div class="glow-orb-2" style="background: radial-gradient(circle, rgba(0,122,255,0.16) 0%, transparent 70%);"></div>
+
+      <div class="w3-cover-wrap">
+        <!-- แท็กลอยนุ่มๆ ด้านหลัง -->
+        <div class="w3-float-layer" aria-hidden="true">
+          <span class="w3-float-tag f1">&lt; &gt;</span>
+          <span class="w3-float-tag f2">&lt;/&gt;</span>
+          <span class="w3-float-tag f3">&lt;style&gt;</span>
+          <span class="w3-float-tag f4">&lt;img&gt;</span>
+        </div>
+
+        <div class="badge-club w3-cover-z">WEEK 03 // ชุมนุม Web Application (ม.1 - ม.3)</div>
+
+        <!-- เวทีแอนิเมชัน แท็กเปิด <> + ข้อความ + แท็กปิด </> -->
+        <div class="w3-tag-hero-stage w3-cover-z" onclick="cycleW3CoverTag()" title="คลิกเพื่อเปลี่ยนตัวอย่างแท็ก">
+          <div class="w3-tag-bracket open">&lt;<span id="w3CoverOpenName">h1</span>&gt;</div>
+          <div class="w3-tag-middle" id="w3CoverMiddle">Valhein</div>
+          <div class="w3-tag-bracket close">&lt;<span class="w3-slash-pulse">/</span><span id="w3CoverCloseName">h1</span>&gt;</div>
+        </div>
+
+        <h1 class="cover-title shimmer-text w3-cover-z" style="font-size: clamp(28px, 4.2vw, 44px);">
+          สนุกกับแท็ก &lt; &gt; &lt;/&gt; &amp; สร้างเว็บฮีโร่ RoV
+        </h1>
+
+        <p class="cover-sub w3-cover-z">
+          เรียนรู้วิธี <b>เปิดแท็ก - ปิดแท็ก</b>, เชื่อมสีด้วย <b>&lt;style&gt; &amp; class</b> แล้วลงมือเสกหน้าเว็บฮีโร่ของตัวเอง!
+        </p>
+
+        <!-- 3 ขั้นตอนที่จะเรียนวันนี้ -->
+        <div class="w3-roadmap-grid w3-cover-z">
+          <div class="w3-road-card">
+            <div class="w3-road-num" style="background: linear-gradient(135deg, #FF9500, #FF5E3A);">&lt;/&gt;</div>
+            <div>
+              <div class="w3-road-title">1. แท็กเปิด - ปิด</div>
+              <div class="w3-road-sub">เข้าใจโครงสร้าง &lt; &gt; และ &lt;/&gt; ง่ายๆ</div>
+            </div>
+          </div>
+          <div class="w3-road-card">
+            <div class="w3-road-num" style="background: linear-gradient(135deg, #5856D6, #AF52DE);">.cls</div>
+            <div>
+              <div class="w3-road-title">2. แต่งสี &lt;style&gt; &amp; class</div>
+              <div class="w3-road-sub">เปลี่ยนสีชื่อฮีโร่ &amp; จัดกลางจอ</div>
+            </div>
+          </div>
+          <div class="w3-road-card">
+            <div class="w3-road-num" style="background: linear-gradient(135deg, #34C759, #007AFF);">img</div>
+            <div>
+              <div class="w3-road-title">3. แทรกรูปฮีโร่ RoV</div>
+              <div class="w3-road-sub">ใส่รูปจากเครื่องและลิงก์เว็บจริง</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ที่ 2: แท็กเปิด - แท็กปิด (ฉบับเข้าใจง่าย ม.1)
+    ========================================== -->
+    <section class="slide">
       <div class="glow-orb-1" style="background: radial-gradient(circle, rgba(255,149,0,0.16) 0%, transparent 70%);"></div>
 
       <div class="concept-container">
@@ -1701,7 +1957,7 @@
 
       <div class="slide-footer-strip">
         <span>NOTE // จำง่ายๆ: เปิดด้วย &lt;ชื่อแท็ก&gt; แล้วปิดด้วย &lt;/ชื่อแท็ก&gt; (ยกเว้น &lt;img&gt; ไม่ต้องปิด)</span>
-        <span>สไลด์ 1 / 6</span>
+        <span>สไลด์ 2 / 7</span>
       </div>
     </section>
 
@@ -1783,7 +2039,7 @@
 
       <div class="slide-footer-strip">
         <span>NOTE // ใน &lt;style&gt; เขียน .ชื่อคลาส (มีจุด) แต่ตอนเอาไปใส่ในแท็กเขียน class="ชื่อคลาส" (ห้ามมีจุด!)</span>
-        <span>สไลด์ 2 / 6</span>
+        <span>สไลด์ 3 / 7</span>
       </div>
     </section>
 
@@ -1892,7 +2148,7 @@
 
       <div class="slide-footer-strip">
         <span>NOTE // ในสัปดาห์นี้ เราจะเริ่มเขียนโครงสร้าง HTML ก่อน แล้วค่อยตามด้วย CSS แต่งสีในสไลด์ถัดไป</span>
-        <span>สไลด์ 3 / 6</span>
+        <span>สไลด์ 4 / 7</span>
       </div>
     </section>
 
@@ -2018,7 +2274,7 @@
 
       <div class="slide-footer-strip">
         <span>NOTE // ฝั่งซ้ายคือโค้ด CSS &amp; HTML ที่ใช้สั่งการ | ฝั่งขวาคือผลลัพธ์หน้าเว็บ &amp; ภารกิจท้าประลอง</span>
-        <span>สไลด์ 4 / 6</span>
+        <span>สไลด์ 5 / 7</span>
       </div>
     </section>
 
@@ -2164,7 +2420,7 @@
 
       <div class="slide-footer-strip">
         <span>NOTE // แทรกรูปภาพด้วยแท็ก &lt;img src="images/..."&gt; และปรับขนาดความกว้างด้วย CSS img { width: ...; }</span>
-        <span>สไลด์ 5 / 6</span>
+        <span>สไลด์ 6 / 7</span>
       </div>
     </section>
 
@@ -2318,7 +2574,7 @@
 
       <div class="slide-footer-strip">
         <span>NOTE // ดึงรูปภาพจากอินเทอร์เน็ตได้ทันทีโดยไม่ต้องโหลดลงเครื่อง ด้วยการใส่ลิงก์ URL ในแท็ก &lt;img src="https://..."&gt;</span>
-        <span>สไลด์ 6 / 6</span>
+        <span>สไลด์ 7 / 7</span>
       </div>
     </section>
 
@@ -3546,6 +3802,36 @@
       }
       document.body.removeChild(ta);
     }
+
+    // ===== แอนิเมชันสลับคำแท็ก <> </> บนหน้าปก Week 3 =====
+    const w3CoverSamples = [
+      { tag: 'h1', text: 'Valhein' },
+      { tag: 'p', text: 'คำคมฮีโร่' },
+      { tag: 'style', text: 'แต่งสีแดง' },
+      { tag: 'body', text: 'เว็บของฉัน' }
+    ];
+    let w3CoverIdx = 0;
+
+    function cycleW3CoverTag() {
+      const openEl = document.getElementById('w3CoverOpenName');
+      const closeEl = document.getElementById('w3CoverCloseName');
+      const midEl = document.getElementById('w3CoverMiddle');
+      if (!openEl || !closeEl || !midEl) return;
+
+      w3CoverIdx = (w3CoverIdx + 1) % w3CoverSamples.length;
+      const item = w3CoverSamples[w3CoverIdx];
+      openEl.innerText = item.tag;
+      closeEl.innerText = item.tag;
+
+      midEl.style.animation = 'none';
+      void midEl.offsetWidth; // trigger reflow for pop animation
+      midEl.innerText = item.text;
+      midEl.style.animation = 'w3MiddlePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    }
+
+    setInterval(() => {
+      if (currentSlide === 0) cycleW3CoverTag();
+    }, 2800);
 
     initSlides();
     updateHeroPlayground();
