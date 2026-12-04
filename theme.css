@@ -1713,3 +1713,242 @@ html[data-theme="dark"] .w3-road-card {
 html[data-theme="dark"] .w3-road-card:hover {
   background: #2C2C2E;
 }
+
+/* =========================================================
+   ระบบเมนูวาดเขียนบนสไลด์ (ปากกา, ไฮไลต์, ยางลบ, เลือกสี)
+========================================================= */
+.topbar,
+.bottombar {
+  position: relative;
+  z-index: 60 !important;
+}
+
+.draw-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 149, 0, 0.14);
+  color: #C93400;
+  font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+}
+.draw-toggle-btn:hover { background: rgba(255, 149, 0, 0.24); }
+.draw-toggle-btn:active { transform: scale(0.95); }
+.draw-toggle-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.draw-toggle-btn.active {
+  background: #007AFF;
+  color: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(0, 122, 255, 0.35);
+}
+
+@media (max-width: 600px) {
+  .draw-toggle-btn .dt-label { display: none; }
+  .draw-toggle-btn { padding: 0 9px; }
+}
+
+.slide-draw-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  touch-action: none;
+}
+.slide-draw-canvas.active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.slide-draw-canvas.active.tool-eraser {
+  cursor: cell;
+}
+
+.slide-draw-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%) translateY(18px) scale(0.96);
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 0.5px solid rgba(60, 60, 67, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: calc(100vw - 20px);
+  flex-wrap: wrap;
+  justify-content: center;
+  user-select: none;
+}
+.slide-draw-dock.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.draw-dock-grip {
+  color: #8E8E93;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  padding: 4px 5px 4px 2px;
+  cursor: grab;
+  touch-action: none;
+}
+.draw-dock-grip:active { cursor: grabbing; }
+
+.draw-dock-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.draw-dock-sep {
+  width: 1px;
+  height: 24px;
+  background: rgba(60, 60, 67, 0.16);
+  flex-shrink: 0;
+}
+
+.draw-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: #3A3A3C;
+  font: 700 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+.draw-tool-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.draw-tool-btn:hover { background: rgba(118, 118, 128, 0.14); color: #1C1C1E; }
+.draw-tool-btn:active { transform: scale(0.95); }
+.draw-tool-btn.active {
+  background: #007AFF;
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 122, 255, 0.28);
+}
+
+.draw-dock-colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.draw-color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+.draw-color-dot.is-white {
+  border-color: rgba(60, 60, 67, 0.3);
+}
+.draw-color-dot:hover { transform: scale(1.15); }
+.draw-color-dot.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #007AFF;
+}
+
+.draw-dock-sizes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.draw-size-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.draw-size-btn span {
+  display: block;
+  border-radius: 50%;
+  background: #3A3A3C;
+}
+.draw-size-btn:hover { background: rgba(118, 118, 128, 0.14); }
+.draw-size-btn.active { background: rgba(0, 122, 255, 0.16); }
+.draw-size-btn.active span { background: #007AFF; }
+
+.draw-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(118, 118, 128, 0.12);
+  color: #1C1C1E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+.draw-action-btn svg { width: 15px; height: 15px; }
+.draw-action-btn:hover:not(:disabled) { background: rgba(118, 118, 128, 0.22); }
+.draw-action-btn.danger:hover:not(:disabled) { background: rgba(255, 59, 48, 0.16); color: #FF3B30; }
+.draw-action-btn.close:hover { background: rgba(60, 60, 67, 0.18); }
+.draw-action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+@media (max-width: 780px) {
+  .draw-tool-btn span { display: none; }
+  .draw-tool-btn { padding: 0 8px; }
+  .slide-draw-dock { bottom: 60px; padding: 6px 8px; gap: 6px; }
+  .draw-dock-sep { display: none; }
+}
+
+/* Dark Mode Overrides for Drawing Toolbar */
+html[data-theme="dark"] .draw-toggle-btn {
+  background: rgba(255, 159, 10, 0.22);
+  color: #FFD60A;
+}
+html[data-theme="dark"] .draw-toggle-btn:hover {
+  background: rgba(255, 159, 10, 0.32);
+}
+html[data-theme="dark"] .draw-toggle-btn.active {
+  background: #0A84FF;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .slide-draw-dock {
+  background: rgba(28, 28, 30, 0.9);
+  border-color: rgba(84, 84, 88, 0.7);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="dark"] .draw-dock-sep { background: rgba(255, 255, 255, 0.15); }
+html[data-theme="dark"] .draw-tool-btn { color: #EBEBF5; }
+html[data-theme="dark"] .draw-tool-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+html[data-theme="dark"] .draw-tool-btn.active { background: #0A84FF; color: #FFFFFF; }
+html[data-theme="dark"] .draw-color-dot { border-color: rgba(255, 255, 255, 0.22); }
+html[data-theme="dark"] .draw-color-dot.active { box-shadow: 0 0 0 2px #1C1C1E, 0 0 0 4px #0A84FF; }
+html[data-theme="dark"] .draw-size-btn span { background: #EBEBF5; }
+html[data-theme="dark"] .draw-size-btn.active { background: rgba(10, 132, 255, 0.24); }
+html[data-theme="dark"] .draw-size-btn.active span { background: #64D2FF; }
+html[data-theme="dark"] .draw-action-btn { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+html[data-theme="dark"] .draw-action-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+html[data-theme="dark"] .draw-action-btn.danger:hover:not(:disabled) { background: rgba(255, 69, 58, 0.24); color: #FF6961; }
