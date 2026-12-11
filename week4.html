@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>สัปดาห์ที่ 4: รู้จักและสมัครใช้งาน GitHub - ชุมนุม Web Application</title>
+  <style>
+    :root {
+      --ios-bg: #F2F2F7;
+      --ios-card: #FFFFFF;
+      --ios-grouped: #F5F5FA;
+      --ios-glass: rgba(255, 255, 255, 0.8);
+      --ios-fill: rgba(118, 118, 128, 0.12);
+      --ios-separator: rgba(60, 60, 67, 0.13);
+      --ios-label: #1C1C1E;
+      --ios-secondary: #6C6C70;
+      --ios-tertiary: #8E8E93;
+      --ios-blue: #007AFF;
+      --ios-green: #34C759;
+      --ios-indigo: #5856D6;
+      --ios-orange: #FF9500;
+      --ios-red: #FF3B30;
+      --gh-dark: #0D1117;
+      --gh-panel: #161B22;
+      --gh-border: #30363D;
+      --gh-green: #1F883D;
+      --gh-green-bright: #2DA44E;
+      --gh-purple: #8250DF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--ios-bg);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(88, 86, 214, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(52, 199, 89, 0.07) 0px, transparent 50%);
+      color: var(--ios-label);
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: text;
+    }
+
+    /* ===== iOS Frosted Top Bar ===== */
+    .topbar {
+      height: 52px;
+      background: var(--ios-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid var(--ios-separator);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-btn {
+      text-decoration: none;
+      background: var(--ios-fill);
+      color: var(--ios-blue);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.18s ease, transform 0.14s ease;
+    }
+
+    .top-btn:hover { background: rgba(0, 122, 255, 0.16); }
+    .top-btn:active { transform: scale(0.96); }
+
+    .top-btn-green {
+      background: var(--ios-green);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(52, 199, 89, 0.28);
+    }
+    .top-btn-green:hover { background: #2DB84E; color: #FFFFFF; }
+
+    .top-btn-blue {
+      background: rgba(88, 86, 214, 0.12);
+      color: var(--ios-indigo);
+    }
+
+    .slide-title-indicator {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ios-secondary);
+      background: var(--ios-fill);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* ===== Slide Stage ===== */
+    .slide-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 1.8vh, 18px) clamp(12px, 2.4vw, 32px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1260px;
+      height: 100%;
+      max-height: min(700px, calc(100vh - 124px));
+      background: var(--ios-card);
+      color: var(--ios-label);
+      border: 0.5px solid rgba(0, 0, 0, 0.07);
+      border-radius: 26px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: iosSlideIn 0.36s cubic-bezier(0.25, 1, 0.5, 1);
+      scrollbar-width: thin;
+      scrollbar-color: #C7C7CC transparent;
+    }
+
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-thumb { background: #C7C7CC; border-radius: 999px; }
+    .slide.active { display: flex; }
+
+    @keyframes iosSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== Slide Header & Footer ===== */
+    .slide-header {
+      padding: 18px 28px 12px;
+      border-bottom: 0.5px solid var(--ios-separator);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .slide-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(88, 86, 214, 0.12);
+      color: var(--ios-indigo);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .step-pill.green { background: rgba(52, 199, 89, 0.14); color: #1F883D; }
+    .step-pill.orange { background: rgba(255, 149, 0, 0.14); color: #C66900; }
+    .step-pill.red { background: rgba(255, 59, 48, 0.14); color: #D70015; }
+    .step-pill.blue { background: rgba(0, 122, 255, 0.12); color: var(--ios-blue); }
+
+    .slide-h2 {
+      font-size: clamp(19px, 2.3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ios-label);
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 16px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .slide-footer-strip {
+      padding: 10px 26px;
+      background: var(--ios-grouped);
+      border-top: 0.5px solid var(--ios-separator);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ios-secondary);
+      flex-shrink: 0;
+    }
+
+    /* ===== Bottom Navigation Bar ===== */
+    .bottombar {
+      height: 58px;
+      background: var(--ios-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 0.5px solid var(--ios-separator);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .slide-nav-btn {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.18s ease;
+    }
+    .slide-nav-btn:hover:not(:disabled) { background: #0066D6; transform: translateY(-1px); }
+    .slide-nav-btn:active:not(:disabled) { transform: scale(0.96); }
+    .slide-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px;
+      scrollbar-width: none;
+    }
+    .slide-dots::-webkit-scrollbar { display: none; }
+
+    .dot-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ios-fill);
+      color: var(--ios-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dot-btn:hover { background: rgba(0, 122, 255, 0.16); color: var(--ios-blue); }
+    .dot-btn.active {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.32);
+    }
+
+    /* =========================================================
+       SLIDE 1: COVER SLIDE (Animated GitHub Hero)
+    ========================================================= */
+    .w4-cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 32px;
+      position: relative;
+      overflow: hidden;
+      gap: 16px;
+    }
+
+    .w4-float-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .w4-float-chip {
+      position: absolute;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(88, 86, 214, 0.08);
+      color: var(--ios-indigo);
+      border: 1px solid rgba(88, 86, 214, 0.14);
+      animation: floatChip 6s ease-in-out infinite;
+    }
+    .w4-float-chip.c1 { top: 10%; left: 6%; animation-delay: 0s; }
+    .w4-float-chip.c2 { top: 14%; right: 7%; animation-delay: 1.5s; color: #1F883D; background: rgba(52, 199, 89, 0.09); border-color: rgba(52, 199, 89, 0.2); }
+    .w4-float-chip.c3 { bottom: 20%; left: 5%; animation-delay: 2.8s; color: var(--ios-blue); background: rgba(0, 122, 255, 0.08); border-color: rgba(0, 122, 255, 0.16); }
+    .w4-float-chip.c4 { bottom: 18%; right: 6%; animation-delay: 4s; color: #D97706; background: rgba(255, 149, 0, 0.09); border-color: rgba(255, 149, 0, 0.2); }
+
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.72; }
+      50% { transform: translateY(-10px) rotate(2deg); opacity: 1; }
+    }
+
+    .badge-club {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(88, 86, 214, 0.11);
+      color: var(--ios-indigo);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      z-index: 2;
+    }
+
+    .w4-hero-stage {
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px 26px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0D1117 0%, #161B22 60%, #1F2430 100%);
+      color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(13, 17, 23, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .w4-hero-stage:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 22px 48px rgba(88, 86, 214, 0.28);
+    }
+
+    .gh-octocat-orb {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2DA44E 0%, #5856D6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(45, 164, 78, 0.35);
+      animation: octoPulse 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes octoPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.06) rotate(-3deg); }
+    }
+
+    .w4-flow-pill-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .w4-flow-node {
+      padding: 9px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .w4-flow-node.active {
+      background: linear-gradient(135deg, #2DA44E, #1F883D);
+      border-color: #3FB950;
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(45, 164, 78, 0.45);
+    }
+    .w4-flow-arrow {
+      color: #8B949E;
+      font-weight: 800;
+      animation: arrowSlide 1.4s ease-in-out infinite;
+    }
+    @keyframes arrowSlide {
+      0%, 100% { transform: translateX(0); opacity: 0.55; }
+      50% { transform: translateX(4px); opacity: 1; }
+    }
+
+    .cover-title {
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      background: linear-gradient(120deg, #1C1C1E 0%, #5856D6 50%, #1F883D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      z-index: 2;
+    }
+
+    .cover-sub {
+      max-width: 680px;
+      font-size: clamp(14.5px, 1.7vw, 17px);
+      color: var(--ios-secondary);
+      line-height: 1.55;
+      z-index: 2;
+    }
+
+    .w4-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 920px;
+      margin-top: 6px;
+      z-index: 2;
+    }
+
+    .w4-road-card {
+      background: var(--ios-grouped);
+      border: 0.5px solid var(--ios-separator);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .w4-road-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .w4-road-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .w4-road-title { font-size: 14.5px; font-weight: 800; color: var(--ios-label); margin-bottom: 2px; }
+    .w4-road-desc { font-size: 12.5px; color: var(--ios-secondary); line-height: 1.35; }
+
+    /* =========================================================
+       SLIDE 2: WHAT IS GITHUB?
+    ========================================================= */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .concept-card {
+      background: var(--ios-grouped);
+      border: 1.5px solid transparent;
+      border-radius: 20px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .concept-card:hover { transform: translateY(-4px); border-color: rgba(0, 122, 255, 0.25); }
+    .concept-card.active {
+      background: var(--ios-card);
+      border-color: var(--ios-indigo);
+      box-shadow: 0 12px 28px rgba(88, 86, 214, 0.14);
+      transform: translateY(-4px);
+    }
+
+    .concept-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #FFFFFF;
+    }
+
+    .concept-title { font-size: 17px; font-weight: 800; color: var(--ios-label); }
+    .concept-analogy {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(88, 86, 214, 0.12);
+      color: var(--ios-indigo);
+    }
+    .concept-desc { font-size: 14px; color: var(--ios-secondary); line-height: 1.5; }
+
+    .cloud-sync-banner {
+      background: linear-gradient(135deg, #0D1117 0%, #161B22 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid #30363D;
+    }
+
+    .sync-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 115px;
+      text-align: center;
+    }
+    .sync-emoji {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .sync-emoji.cloud {
+      background: linear-gradient(135deg, #2DA44E, #5856D6);
+      box-shadow: 0 0 24px rgba(88, 86, 214, 0.5);
+    }
+    .sync-label { font-size: 13px; font-weight: 700; }
+    .sync-sub { font-size: 11.5px; color: #8B949E; }
+
+    .sync-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sync-packet {
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 34%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #3FB950, #58A6FF);
+      animation: packetMove 2.2s linear infinite;
+    }
+    @keyframes packetMove {
+      0% { left: -35%; }
+      100% { left: 105%; }
+    }
+
+    /* =========================================================
+       INTERACTIVE ANIMATED SIMULATOR LAYOUT (SLIDES 3, 4, 5)
+    ========================================================= */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      height: 100%;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .step-list-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .step-controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .play-sim-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #007AFF, #5856D6);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .play-sim-btn:hover { transform: translateY(-1px); }
+    .play-sim-btn:active { transform: scale(0.97); }
+    .play-sim-btn.playing { background: linear-gradient(135deg, #FF9500, #FF3B30); }
+
+    .step-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--ios-grouped);
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .step-item-btn:hover {
+      background: rgba(0, 122, 255, 0.06);
+      border-color: rgba(0, 122, 255, 0.2);
+    }
+    .step-item-btn.active {
+      background: rgba(0, 122, 255, 0.1);
+      border-color: var(--ios-blue);
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.12);
+    }
+
+    .step-num-badge {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--ios-fill);
+      color: var(--ios-secondary);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-item-btn.active .step-num-badge {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+    }
+
+    .step-item-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ios-label);
+      line-height: 1.3;
+    }
+    .step-item-sub {
+      font-size: 12px;
+      color: var(--ios-secondary);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .tip-callout {
+      background: rgba(255, 149, 0, 0.1);
+      border: 1px solid rgba(255, 149, 0, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ios-label);
+      margin-top: auto;
+    }
+    .tip-callout strong { color: #C66900; }
+
+    /* ===== Realistic Animated Browser Mock ===== */
+    .browser-stage {
+      background: #1C1C1E;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      min-height: 360px;
+    }
+
+    .browser-chrome-bar {
+      height: 40px;
+      background: #2C2C2E;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .traffic-lights { display: flex; gap: 6px; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .tl-red { background: #FF5F56; }
+    .tl-yellow { background: #FFBD2E; }
+    .tl-green { background: #27C93F; }
+
+    .browser-url-bar {
+      flex: 1;
+      height: 26px;
+      background: #1C1C1E;
+      border-radius: 999px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #D1D1D6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .incognito-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #3A3A3C;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+    }
+    .incognito-pill.active-glow {
+      background: #5856D6;
+      box-shadow: 0 0 14px rgba(88, 86, 214, 0.7);
+    }
+
+    .browser-viewport {
+      flex: 1;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #202124;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .browser-viewport.light-mode-page {
+      background: #FFFFFF;
+      color: #1F2328;
+    }
+
+    .sim-scene {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      animation: scenePop 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .sim-scene.active { display: flex; }
+
+    @keyframes scenePop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Animated Keyboard Keys */
+    .kbd-combo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+    }
+    .kbd-key {
+      background: linear-gradient(180deg, #3A3A3C 0%, #242426 100%);
+      border: 1px solid #545458;
+      border-bottom: 4px solid #141416;
+      color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      animation: keyPress 1.8s ease-in-out infinite;
+    }
+    .kbd-key:nth-child(3) { animation-delay: 0.15s; }
+    .kbd-key:nth-child(5) { animation-delay: 0.3s; background: linear-gradient(180deg, #5E5CE6 0%, #4846B8 100%); border-color: #7D7AFF; }
+    .kbd-plus { color: #8E8E93; font-weight: 800; font-size: 18px; }
+
+    @keyframes keyPress {
+      0%, 60%, 100% { transform: translateY(0); }
+      75% { transform: translateY(4px); }
+    }
+
+    /* Spotlight Pulse Ring */
+    .pulse-target {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pulse-target::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      border: 2.5px solid #FF9500;
+      animation: spotlightRing 1.5s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes spotlightRing {
+      0% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    /* Mock Google Elements */
+    .mock-google-logo {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+    }
+    .mock-google-btn {
+      background: #8AB4F8;
+      color: #202124;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: none;
+      box-shadow: 0 4px 14px rgba(138, 180, 248, 0.35);
+    }
+
+    .mock-g-card {
+      width: 100%;
+      max-width: 440px;
+      background: #131314;
+      border: 1px solid #3C4043;
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .mock-g-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #8AB4F8;
+      background: #1E1F20;
+      color: #E8EAED;
+      font-size: 14.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 16px;
+      background: #8AB4F8;
+      margin-left: 2px;
+      animation: blinkCur 0.8s steps(2) infinite;
+      vertical-align: middle;
+    }
+    @keyframes blinkCur { 50% { opacity: 0; } }
+
+    .mock-search-box {
+      width: 100%;
+      max-width: 430px;
+      background: #303134;
+      border: 1px solid #5F6368;
+      border-radius: 24px;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: #E8EAED;
+    }
+
+    .mock-search-result {
+      width: 100%;
+      max-width: 470px;
+      background: #28292C;
+      border: 1px solid #3C4043;
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: left;
+    }
+
+    /* Mock GitHub Light & Dark UI */
+    .mock-gh-nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid #D0D7DE;
+      background: #FFFFFF;
+      border-radius: 12px 12px 0 0;
+    }
+    .mock-gh-signup-black {
+      background: #1F2328;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .mock-gh-green-btn {
+      background: #1F883D;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mock-gh-oauth-card {
+      width: 100%;
+      max-width: 390px;
+      background: #FFFFFF;
+      color: #1F2328;
+      border: 1px solid #D0D7DE;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .mock-google-continue-btn {
+      width: 100%;
+      background: #F6F8FA;
+      border: 1.5px solid #D0D7DE;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1F2328;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .mock-account-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #1E1F20;
+      border: 1.5px solid #8AB4F8;
+    }
+
+    /* =========================================================
+       SLIDE 6: USERNAME PLAYGROUND
+    ========================================================= */
+    .username-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .rule-card {
+      background: var(--ios-grouped);
+      border: 0.5px solid var(--ios-separator);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rule-list li {
+      font-size: 14px;
+      color: var(--ios-label);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .uname-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .uname-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--ios-separator);
+      background: var(--ios-card);
+      color: var(--ios-label);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .uname-input:focus {
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.14);
+    }
+    .uname-input.valid { border-color: #1F883D; }
+    .uname-input.invalid { border-color: var(--ios-red); }
+
+    .uname-feedback {
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .uname-feedback.ok { background: rgba(52, 199, 89, 0.14); color: #1F883D; }
+    .uname-feedback.err { background: rgba(255, 59, 48, 0.12); color: #D70015; }
+
+    .preset-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-chip {
+      border: none;
+      background: var(--ios-fill);
+      color: var(--ios-label);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .preset-chip:hover { background: rgba(0, 122, 255, 0.15); color: var(--ios-blue); }
+
+    /* =========================================================
+       SLIDE 7: ERROR TROUBLESHOOTING (Too many requests & What?)
+    ========================================================= */
+    .error-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .error-card {
+      background: var(--ios-grouped);
+      border: 1px solid var(--ios-separator);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mock-err-screen {
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .mock-err-screen.rate-limit {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      color: #374151;
+    }
+    .mock-err-screen.what-err {
+      background: #0D1117;
+      border: 1px solid #30363D;
+      color: #8B949E;
+    }
+
+    .err-fix-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .err-fix-row {
+      background: var(--ios-card);
+      border: 0.5px solid var(--ios-separator);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ios-label);
+    }
+    .err-fix-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ios-green);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       SLIDE 8: DASHBOARD + PROFILE MENU + CHECKLIST
+    ========================================================= */
+    .final-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .gh-dash-mock {
+      background: #0D1117;
+      color: #E6EDF3;
+      border-radius: 20px;
+      border: 1px solid #30363D;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: 360px;
+    }
+
+    .gh-dash-topbar {
+      background: #010409;
+      padding: 10px 16px;
+      border-bottom: 1px solid #30363D;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gh-avatar-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F5E09B, #E2B93B);
+      border: 2px solid #3FB950;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: #1F2328;
+      position: relative;
+    }
+
+    .gh-profile-dropdown {
+      position: absolute;
+      top: 52px;
+      right: 14px;
+      width: 210px;
+      background: #161B22;
+      border: 1px solid #30363D;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 5;
+      animation: scenePop 0.22s ease;
+    }
+    .gh-profile-dropdown.open { display: flex; }
+
+    .gh-dd-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #E6EDF3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gh-dd-item.signout {
+      margin-top: 4px;
+      border-top: 1px solid #30363D;
+      padding-top: 9px;
+      color: #FF7B72;
+      font-weight: 800;
+      background: rgba(255, 123, 114, 0.1);
+    }
+
+    .checklist-card {
+      background: var(--ios-grouped);
+      border: 0.5px solid var(--ios-separator);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      background: var(--ios-card);
+      border: 1.5px solid var(--ios-separator);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ios-label);
+      transition: all 0.2s ease;
+      text-align: left;
+      font-family: inherit;
+    }
+    .check-item:hover { border-color: var(--ios-green); }
+    .check-item.checked {
+      background: rgba(52, 199, 89, 0.1);
+      border-color: var(--ios-green);
+    }
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--ios-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .check-item.checked .check-box {
+      background: var(--ios-green);
+      border-color: var(--ios-green);
+    }
+
+    .celebrate-banner {
+      display: none;
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #34C759, #1F883D);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      animation: scenePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .celebrate-banner.show { display: block; }
+
+    /* =========================================================
+       PART 2 (SLIDES 9 - 12): VS CODE, REPO, 6 GIT COMMANDS, PAGES
+    ========================================================= */
+    .vscode-mock {
+      background: #1E1E1E;
+      color: #D4D4D4;
+      border-radius: 20px;
+      border: 1px solid #333333;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 370px;
+    }
+
+    .vscode-titlebar {
+      height: 36px;
+      background: #252526;
+      border-bottom: 1px solid #333333;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #CCCCCC;
+    }
+
+    .vscode-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      min-height: 0;
+    }
+
+    .vscode-sidebar {
+      background: #252526;
+      border-right: 1px solid #333333;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vscode-tree-item {
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #CCCCCC;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vscode-tree-item.active {
+      background: #04395E;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .vscode-main-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .vscode-editor-mini {
+      padding: 10px 14px;
+      background: #1E1E1E;
+      border-bottom: 1px solid #333333;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #9CDCFE;
+    }
+
+    .vscode-terminal {
+      flex: 1;
+      background: #141416;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .term-tabs {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      color: #8E8E93;
+      border-bottom: 1px solid #2C2C2E;
+      padding-bottom: 6px;
+      margin-bottom: 4px;
+    }
+    .term-tabs .active-tab {
+      color: #FFFFFF;
+      font-weight: 700;
+      border-bottom: 2px solid #007AFF;
+      padding-bottom: 4px;
+    }
+
+    .term-line {
+      color: #E5E5EA;
+      word-break: break-all;
+      animation: scenePop 0.25s ease;
+    }
+    .term-prompt { color: #3FB950; font-weight: 700; }
+    .term-cmd { color: #FFD60A; font-weight: 700; }
+    .term-out { color: #8B949E; font-size: 12px; padding-left: 10px; }
+    .term-ok { color: #3FB950; font-size: 12.5px; font-weight: 700; }
+
+    /* Slide 11: 6 Git Commands Interactive Deck */
+    .git6-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      height: 100%;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .git6-cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+    }
+
+    .git6-card {
+      background: var(--ios-grouped);
+      border: 1.5px solid transparent;
+      border-radius: 13px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .git6-card:hover { border-color: rgba(0, 122, 255, 0.3); }
+    .git6-card.active {
+      background: rgba(0, 122, 255, 0.1);
+      border-color: var(--ios-blue);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.12);
+    }
+    .git6-card.done {
+      border-color: rgba(52, 199, 89, 0.45);
+    }
+
+    .git6-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ios-indigo);
+      word-break: break-all;
+    }
+    .git6-desc {
+      font-size: 11.5px;
+      color: var(--ios-secondary);
+      margin-top: 2px;
+    }
+
+    .copy-mini-btn {
+      border: none;
+      background: var(--ios-fill);
+      color: var(--ios-label);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .copy-mini-btn:hover { background: var(--ios-blue); color: #FFFFFF; }
+
+    /* Slide 12: GitHub Pages & iPad Live Mock */
+    .ipad-frame {
+      width: 100%;
+      max-width: 410px;
+      background: #1C1C1E;
+      border: 8px solid #2C2C2E;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ipad-safari-bar {
+      background: #F2F2F7;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #D1D1D6;
+    }
+    .ipad-url-pill {
+      background: #E5E5EA;
+      color: #1C1C1E;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .ipad-screen {
+      background: #FFFFFF;
+      padding: 16px 14px;
+      text-align: center;
+      color: #1C1C1E;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pages-progress-track {
+      width: 100%;
+      max-width: 340px;
+      height: 8px;
+      background: #30363D;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pages-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #2DA44E, #3FB950, #58A6FF);
+      animation: pagesLoad 2.4s ease-in-out infinite;
+    }
+    @keyframes pagesLoad {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+
+    html[data-theme="dark"] .git6-card { background: #2C2C2E; }
+    html[data-theme="dark"] .git6-card.active { background: rgba(10, 132, 255, 0.22); }
+    html[data-theme="dark"] .git6-code { color: #A5B4FC; }
+
+    @media (max-width: 920px) {
+      .git6-layout { grid-template-columns: 1fr; }
+      .vscode-workspace { grid-template-columns: 1fr; }
+      .vscode-sidebar { display: none; }
+    }
+
+    /* =========================================================
+       DARK MODE OVERRIDES FOR WEEK 4
+    ========================================================= */
+    html[data-theme="dark"] .cover-title {
+      background: linear-gradient(120deg, #FFFFFF 0%, #8E8CFF 50%, #3FB950 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="dark"] .step-pill.green { color: #3FB950; background: rgba(48, 209, 88, 0.18); }
+    html[data-theme="dark"] .step-pill.orange { color: #FF9F0A; background: rgba(255, 159, 10, 0.18); }
+    html[data-theme="dark"] .step-pill.red { color: #FF6961; background: rgba(255, 69, 58, 0.18); }
+    html[data-theme="dark"] .tip-callout strong { color: #FF9F0A; }
+    html[data-theme="dark"] .uname-feedback.ok { color: #3FB950; background: rgba(48, 209, 88, 0.18); }
+    html[data-theme="dark"] .uname-feedback.err { color: #FF6961; background: rgba(255, 69, 58, 0.18); }
+    html[data-theme="dark"] .w4-road-card,
+    html[data-theme="dark"] .concept-card,
+    html[data-theme="dark"] .rule-card,
+    html[data-theme="dark"] .error-card,
+    html[data-theme="dark"] .checklist-card {
+      background: #2C2C2E;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    html[data-theme="dark"] .concept-card.active { background: #3A3A3C; }
+    html[data-theme="dark"] .step-item-btn { background: #2C2C2E; }
+    html[data-theme="dark"] .step-item-btn.active { background: rgba(10, 132, 255, 0.22); }
+    html[data-theme="dark"] .err-fix-row,
+    html[data-theme="dark"] .check-item { background: #1C1C1E; border-color: rgba(255, 255, 255, 0.1); }
+    html[data-theme="dark"] .check-item.checked { background: rgba(48, 209, 88, 0.16); border-color: #30D158; }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 920px) {
+      .sim-layout, .username-grid, .error-grid, .final-grid {
+        grid-template-columns: 1fr;
+      }
+      .concept-grid, .w4-roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .w4-float-chip { display: none; }
+      .cloud-sync-banner { flex-direction: column; }
+      .sync-track { width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .btn-text-hide { display: none; }
+      .slide-header, .slide-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+  <!-- ระบบสลับโหมด มืด / สว่าง + เมนูวาดเขียนบนสไลด์ -->
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <!-- แถบเมนูด้านบน -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="top-btn" title="กลับหน้าแรก">← <span class="btn-text-hide">หน้าแรก</span></a>
+      <span class="slide-title-indicator" id="slideCounterText">สไลด์ 1 / 12</span>
+    </div>
+    <div class="topbar-right">
+      <a href="week3.html" class="top-btn top-btn-blue" title="ดูบทเรียนสัปดาห์ที่ 3">W03 <span class="btn-text-hide">Week 3</span></a>
+      <button class="top-btn" onclick="toggleFullscreen()" title="ขยายเต็มจอ">[ ] <span class="btn-text-hide">เต็มจอ</span></button>
+      <a href="code.html" class="top-btn top-btn-green" title="เปิดหน้าจำลอง VS Code">&lt;/&gt; <span class="btn-text-hide">เขียนโค้ด</span></a>
+    </div>
+  </header>
+
+  <!-- พื้นที่สไลด์ (Stage) -->
+  <main class="slide-stage">
+
+    <!-- ==========================================
+         สไลด์ 1: หน้าปก Week 4 — GitHub
+    ========================================== -->
+    <section class="slide active">
+      <div class="w4-cover-wrap">
+        <div class="w4-float-layer" aria-hidden="true">
+          <span class="w4-float-chip c1">github.com</span>
+          <span class="w4-float-chip c2">Ctrl + Shift + N</span>
+          <span class="w4-float-chip c3">Continue with Google</span>
+          <span class="w4-float-chip c4">Welcome, Developer!</span>
+        </div>
+
+        <div class="badge-club">WEEK 04 // ชุมนุม Web Application (ม.1 - ม.3)</div>
+
+        <!-- เวทีแอนิเมชัน GitHub -->
+        <div class="w4-hero-stage" onclick="cycleCoverFlow()" title="คลิกเพื่อสลับขั้นตอนแอนิเมชัน">
+          <div class="gh-octocat-orb" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </div>
+          <div class="w4-flow-pill-wrap" id="coverFlowNodes">
+            <div class="w4-flow-node active">💻 เขียนโค้ดเว็บ</div>
+            <span class="w4-flow-arrow">➜</span>
+            <div class="w4-flow-node">☁️ เก็บบน GitHub</div>
+            <span class="w4-flow-arrow">➜</span>
+            <div class="w4-flow-node">🌍 ออนไลน์ให้เพื่อนดู!</div>
+          </div>
+        </div>
+
+        <h1 class="cover-title">เริ่มต้นใช้งาน &amp; สมัครบัญชี GitHub</h1>
+
+        <p class="cover-sub">
+          ก้าวสำคัญของนักพัฒนาเว็บตัวน้อย! วันนี้เราจะมารู้จัก <b>GitHub</b> และลงมือสมัครบัญชีของตัวเองทีละขั้นตอนอย่างปลอดภัยในห้องคอมพิวเตอร์
+        </p>
+
+        <div class="w4-roadmap-grid">
+          <div class="w4-road-card">
+            <div class="w4-road-num" style="background: linear-gradient(135deg, #5856D6, #007AFF);">1</div>
+            <div>
+              <div class="w4-road-title">รู้จัก GitHub</div>
+              <div class="w4-road-desc">ทำไมโปรแกรมเมอร์ทั่วโลกต้องใช้?</div>
+            </div>
+          </div>
+          <div class="w4-road-card">
+            <div class="w4-road-num" style="background: linear-gradient(135deg, #2DA44E, #1F883D);">2</div>
+            <div>
+              <div class="w4-road-title">สมัครทีละขั้น (Step 1–19)</div>
+              <div class="w4-road-desc">เปิด Incognito ➜ Google ➜ ตั้งชื่อ Username</div>
+            </div>
+          </div>
+          <div class="w4-road-card">
+            <div class="w4-road-num" style="background: linear-gradient(135deg, #FF9500, #FF3B30);">3</div>
+            <div>
+              <div class="w4-road-title">แก้ Error &amp; Sign out</div>
+              <div class="w4-road-desc">รับมือ Too many requests &amp; What? อย่างโปร</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>WEEK 04 // กดลูกศร → หรือปุ่ม "ถัดไป" เพื่อเริ่มบทเรียน</span>
+        <span>สไลด์ 1 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 2: GitHub คืออะไร?
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill">CONCEPT</span>
+          <h2 class="slide-h2">GitHub คืออะไร? ทำไมนักสร้างเว็บต้องมี?</h2>
+        </div>
+        <span style="font-size: 13px; color: var(--ios-secondary); font-weight: 600;">คลิกที่การ์ดแต่ละใบเพื่อไฮไลต์</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="concept-grid" id="conceptCards">
+          <div class="concept-card active" onclick="selectConcept(0)">
+            <div class="concept-icon" style="background: linear-gradient(135deg, #007AFF, #5856D6);">☁️</div>
+            <span class="concept-analogy">เหมือน Google Drive ของโค้ด</span>
+            <div class="concept-title">1. เก็บโค้ดไว้บนคลาวด์</div>
+            <p class="concept-desc">
+              ไม่ว่าจะเขียนเว็บที่ห้องคอมฯ โรงเรียน หรือกลับไปทำต่อที่บ้าน โค้ดของเราก็ไม่หาย เปิดทำต่อได้ทุกที่ทั่วโลก
+            </p>
+          </div>
+
+          <div class="concept-card" onclick="selectConcept(1)">
+            <div class="concept-icon" style="background: linear-gradient(135deg, #FF9500, #FF5E3A);">⏪</div>
+            <span class="concept-analogy">เหมือนจุดเซฟเกม (Save Point)</span>
+            <div class="concept-title">2. ย้อนเวลาโค้ดได้</div>
+            <p class="concept-desc">
+              เผลอลบโค้ดหรือแก้จนหน้าเว็บพัง? GitHub จดจำประวัติการแก้ไขไว้ทั้งหมด กดย้อนกลับไปเวอร์ชันก่อนหน้าได้ทันที
+            </p>
+          </div>
+
+          <div class="concept-card" onclick="selectConcept(2)">
+            <div class="concept-icon" style="background: linear-gradient(135deg, #34C759, #1F883D);">🌍</div>
+            <span class="concept-analogy">เหมือนหน้าร้านโชว์ผลงาน</span>
+            <div class="concept-title">3. ออนไลน์เว็บไซต์ฟรี!</div>
+            <p class="concept-desc">
+              สัปดาห์ต่อๆ ไป เราจะเอาเว็บฮีโร่ RoV ที่เขียนไว้ขึ้น GitHub แล้วส่งลิงก์ให้เพื่อนเปิดดูบนมือถือได้จริง!
+            </p>
+          </div>
+        </div>
+
+        <!-- แถบแอนิเมชันการส่งโค้ดขึ้นคลาวด์ -->
+        <div class="cloud-sync-banner">
+          <div class="sync-node">
+            <div class="sync-emoji">🖥️</div>
+            <div class="sync-label">คอมฯ ห้องเรียน</div>
+            <div class="sync-sub">index.html</div>
+          </div>
+
+          <div class="sync-track"><div class="sync-packet"></div></div>
+
+          <div class="sync-node">
+            <div class="sync-emoji cloud">🐙</div>
+            <div class="sync-label">GitHub Cloud</div>
+            <div class="sync-sub">เก็บปลอดภัย 24 ชม.</div>
+          </div>
+
+          <div class="sync-track"><div class="sync-packet" style="animation-delay: 0.7s;"></div></div>
+
+          <div class="sync-node">
+            <div class="sync-emoji">📱</div>
+            <div class="sync-label">เพื่อน &amp; ที่บ้าน</div>
+            <div class="sync-sub">เปิดดูเว็บได้จริง!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>TIP // GitHub ใช้งานฟรีสำหรับนักเรียน และเป็นเครื่องมือที่โปรแกรมเมอร์ทั่วโลกใช้จริง</span>
+        <span>สไลด์ 2 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 3: ขั้นตอนที่ 1–7 (Incognito + ล็อกอิน Google)
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill blue">STEP 1 – 7</span>
+          <h2 class="slide-h2">เตรียมพร้อม: เปิด Incognito &amp; เข้าสู่ระบบ Google</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="sim-layout">
+          <!-- ซ้าย: รายการขั้นตอน -->
+          <div class="step-list-panel">
+            <div class="step-controls-bar">
+              <button class="play-sim-btn" id="playBtnS3" onclick="toggleAutoPlay('s3')">▶ เล่นแอนิเมชันอัตโนมัติ</button>
+            </div>
+
+            <button class="step-item-btn active" data-sim="s3" data-step="0" onclick="setSimStep('s3', 0)">
+              <span class="step-num-badge">1</span>
+              <div>
+                <div class="step-item-title">เปิด Google Chrome</div>
+                <div class="step-item-sub">คลิกไอคอน Chrome บนหน้าจอคอมพิวเตอร์</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s3" data-step="1" onclick="setSimStep('s3', 1)">
+              <span class="step-num-badge">2</span>
+              <div>
+                <div class="step-item-title">กด Ctrl + Shift + N</div>
+                <div class="step-item-sub">หรือคลิกจุด 3 จุดมุมขวาบน ➜ New Incognito window</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s3" data-step="2" onclick="setSimStep('s3', 2)">
+              <span class="step-num-badge">3-4</span>
+              <div>
+                <div class="step-item-title">เข้า Google แล้วกด "เข้าสู่ระบบ"</div>
+                <div class="step-item-sub">คลิกปุ่มสีฟ้า "เข้าสู่ระบบ" ที่มุมขวาบน</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s3" data-step="3" onclick="setSimStep('s3', 3)">
+              <span class="step-num-badge">5-6</span>
+              <div>
+                <div class="step-item-title">กรอก E-mail และ รหัสผ่าน</div>
+                <div class="step-item-sub">ใส่อีเมล Gmail ของตัวเอง ➜ ถัดไป ➜ ใส่รหัสผ่าน</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s3" data-step="4" onclick="setSimStep('s3', 4)">
+              <span class="step-num-badge">7</span>
+              <div>
+                <div class="step-item-title">เข้าสู่ระบบ Google สำเร็จ!</div>
+                <div class="step-item-sub">สังเกตมุมขวาบนจะเห็นรูปโปรไฟล์ + ป้าย Incognito</div>
+              </div>
+            </button>
+
+            <div class="tip-callout">
+              <strong>ทำไมต้องใช้ Incognito?</strong> เพราะคอมฯ ห้องเรียนใช้ร่วมกับเพื่อนหลายห้อง โหมดนี้จะไม่จำรหัสผ่านค้างไว้ ปลอดภัยกว่า!
+            </div>
+          </div>
+
+          <!-- ขวา: จอจำลอง Chrome แบบมีแอนิเมชัน -->
+          <div class="browser-stage">
+            <div class="browser-chrome-bar">
+              <div class="traffic-lights">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+              </div>
+              <div class="browser-url-bar" id="s3UrlBar">🔒 google.com</div>
+              <span class="incognito-pill" id="s3IncogPill">🕵️ Incognito</span>
+            </div>
+
+            <div class="browser-viewport" id="s3Viewport">
+              <!-- Scene 0: Step 1 Open Chrome -->
+              <div class="sim-scene active" data-sim-scene="s3-0">
+                <div style="width: 82px; height: 82px; border-radius: 24px; background: linear-gradient(135deg, #4285F4, #34A853, #FBBC05, #EA4335); display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 12px 30px rgba(66,133,244,0.4); animation: octoPulse 2s ease-in-out infinite;">🌐</div>
+                <h3 style="font-size: 20px; font-weight: 800;">ขั้นตอนที่ 1: เปิดโปรแกรม Google Chrome</h3>
+                <p style="font-size: 14px; color: #AEAEB2; max-width: 380px; text-align: center;">ดับเบิลคลิกที่ไอคอน Google Chrome เพื่อเริ่มต้นใช้งานเบราว์เซอร์</p>
+              </div>
+
+              <!-- Scene 1: Step 2 Ctrl+Shift+N -->
+              <div class="sim-scene" data-sim-scene="s3-1">
+                <div style="font-size: 13px; color: #A5B4FC; font-weight: 700; letter-spacing: 0.04em;">กดปุ่มลัดบนคีย์บอร์ดพร้อมกัน</div>
+                <div class="kbd-combo">
+                  <span class="kbd-key">Ctrl</span>
+                  <span class="kbd-plus">+</span>
+                  <span class="kbd-key">Shift</span>
+                  <span class="kbd-plus">+</span>
+                  <span class="kbd-key">N</span>
+                </div>
+                <div style="background: #2C2C2E; border: 1px solid #48484A; border-radius: 10px; padding: 10px 18px; display: flex; align-items: center; gap: 14px; font-size: 13.5px;">
+                  <span>🕵️ New Incognito window</span>
+                  <span style="color: #8E8E93; font-family: monospace;">Ctrl+Shift+N</span>
+                </div>
+                <p style="font-size: 13px; color: #AEAEB2;">หน้าต่างจะเปลี่ยนเป็นสีเข้ม มีสัญลักษณ์หมวกและแว่นตา (โหมดไม่ระบุตัวตน)</p>
+              </div>
+
+              <!-- Scene 2: Step 3-4 Google & Sign in button -->
+              <div class="sim-scene" data-sim-scene="s3-2">
+                <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 12px; position: absolute; top: 16px; right: 18px;">
+                  <span style="font-size: 12.5px; color: #BDC1C6;">Gmail</span>
+                  <span style="font-size: 12.5px; color: #BDC1C6;">ค้นรูป</span>
+                  <button class="mock-google-btn pulse-target">เข้าสู่ระบบ</button>
+                </div>
+                <div class="mock-google-logo">Google</div>
+                <div class="mock-search-box" style="opacity: 0.7;">
+                  <span>🔍</span>
+                  <span style="color: #9AA0A6;">ค้นหา Google หรือพิมพ์ URL</span>
+                </div>
+                <p style="font-size: 13px; color: #8AB4F8; font-weight: 700;">👆 คลิกปุ่ม "เข้าสู่ระบบ" ที่มุมขวาบน</p>
+              </div>
+
+              <!-- Scene 3: Step 5-6 Email & Password -->
+              <div class="sim-scene" data-sim-scene="s3-3">
+                <div class="mock-g-card">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; color: #4285F4; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;">G</span>
+                    <div>
+                      <div style="font-size: 18px; font-weight: 700;">ลงชื่อเข้าใช้</div>
+                      <div style="font-size: 12px; color: #9AA0A6;">ใช้บัญชี Google ของคุณ</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size: 11.5px; color: #8AB4F8; margin-bottom: 4px;">ขั้นที่ 5: อีเมลของคุณ</div>
+                    <div class="mock-g-input">
+                      <span>sdcomputer2536@gmail.com<span class="typing-cursor"></span></span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size: 11.5px; color: #8AB4F8; margin-bottom: 4px;">ขั้นที่ 6: รหัสผ่าน</div>
+                    <div class="mock-g-input" style="border-color: #5F6368;">
+                      <span>••••••••••••</span>
+                      <span style="font-size: 11px; color: #9AA0A6;">กด "ถัดไป"</span>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end;">
+                    <span class="mock-google-btn pulse-target" style="padding: 7px 20px;">ถัดไป</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 4: Step 7 Logged in! -->
+              <div class="sim-scene" data-sim-scene="s3-4">
+                <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 10px; position: absolute; top: 16px; right: 18px;">
+                  <span style="font-size: 12px; color: #BDC1C6;">Gmail</span>
+                  <span style="font-size: 12px; color: #BDC1C6;">ค้นรูป</span>
+                  <span class="pulse-target" style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #34C759, #007AFF); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">SD</span>
+                </div>
+                <div class="mock-google-logo">Google</div>
+                <div style="background: rgba(52, 199, 89, 0.16); border: 1px solid #30D158; color: #3FB950; padding: 10px 18px; border-radius: 14px; font-size: 14px; font-weight: 700;">
+                  ✓ ล็อกอิน Google เรียบร้อยแล้ว! พร้อมไปค้นหา GitHub
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>STEP 1–7 // เคล็ดลับ: กด Ctrl + Shift + N จะเปิดโหมด Incognito ได้เร็วที่สุด</span>
+        <span>สไลด์ 3 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 4: ขั้นตอนที่ 8–10 (ค้นหา GitHub & Sign up)
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill green">STEP 8 – 10</span>
+          <h2 class="slide-h2">ค้นหา GitHub และกดปุ่ม Sign up</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="sim-layout">
+          <div class="step-list-panel">
+            <div class="step-controls-bar">
+              <button class="play-sim-btn" id="playBtnS4" onclick="toggleAutoPlay('s4')">▶ เล่นแอนิเมชันอัตโนมัติ</button>
+            </div>
+
+            <button class="step-item-btn active" data-sim="s4" data-step="0" onclick="setSimStep('s4', 0)">
+              <span class="step-num-badge">8</span>
+              <div>
+                <div class="step-item-title">พิมพ์คำว่า "github" ใน Google</div>
+                <div class="step-item-sub">พิมพ์คำค้นหาในช่อง Google แล้วกด Enter</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s4" data-step="1" onclick="setSimStep('s4', 1)">
+              <span class="step-num-badge">9</span>
+              <div>
+                <div class="step-item-title">คลิกลิงก์ https://github.com</div>
+                <div class="step-item-sub">เช็กชื่อเว็บให้ถูกต้อง ต้องเป็น github.com เท่านั้น</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s4" data-step="2" onclick="setSimStep('s4', 2)">
+              <span class="step-num-badge">10</span>
+              <div>
+                <div class="step-item-title">กดปุ่ม "Sign up"</div>
+                <div class="step-item-sub">กดปุ่ม Sign up มุมขวาบน (หรือปุ่มสีเขียวตรงกลาง)</div>
+              </div>
+            </button>
+
+            <div class="tip-callout">
+              <strong>สังเกตให้ดี!</strong> ปุ่ม <b>Sign in</b> คือเข้าสู่ระบบสำหรับคนมีบัญชีแล้ว ส่วนคนสมัครใหม่ต้องกด <b>Sign up</b> เท่านั้นนะครับ
+            </div>
+          </div>
+
+          <div class="browser-stage">
+            <div class="browser-chrome-bar">
+              <div class="traffic-lights">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+              </div>
+              <div class="browser-url-bar" id="s4UrlBar">🔒 google.com</div>
+              <span class="incognito-pill active-glow">🕵️ Incognito</span>
+            </div>
+
+            <div class="browser-viewport" id="s4Viewport">
+              <!-- Scene 0: Step 8 Search github -->
+              <div class="sim-scene active" data-sim-scene="s4-0">
+                <div class="mock-google-logo">Google</div>
+                <div class="mock-search-box pulse-target" style="border-radius: 16px;">
+                  <span>🔍</span>
+                  <span style="font-weight: 700;">github<span class="typing-cursor"></span></span>
+                </div>
+                <div style="width: 100%; max-width: 430px; background: #303134; border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #5F6368;">
+                  <span style="font-size: 20px;">🐙</span>
+                  <div style="text-align: left;">
+                    <div style="font-size: 14px; font-weight: 700;">GitHub</div>
+                    <div style="font-size: 11.5px; color: #9AA0A6;">กิตฮับ</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 1: Step 9 Click https://github.com -->
+              <div class="sim-scene" data-sim-scene="s4-1">
+                <div class="mock-search-box" style="margin-bottom: 4px;">
+                  <span>🔍</span>
+                  <span>github</span>
+                </div>
+                <div class="mock-search-result pulse-target">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                    <span style="width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; color: #0D1117; display: inline-flex; align-items: center; justify-content: center; font-weight: 900;">🐙</span>
+                    <div>
+                      <div style="font-size: 13px; font-weight: 700; color: #E8EAED;">GitHub</div>
+                      <div style="font-size: 11.5px; color: #3FB950; font-family: monospace;">https://github.com</div>
+                    </div>
+                  </div>
+                  <div style="font-size: 17px; font-weight: 700; color: #8AB4F8; margin-bottom: 4px;">
+                    GitHub · Change is constant. GitHub keeps you ahead ...
+                  </div>
+                  <div style="font-size: 12px; color: #BDC1C6;">
+                    GitHub is one of the de facto tools that engineers want to use...
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Step 10 GitHub Landing -> Sign up -->
+              <div class="sim-scene" data-sim-scene="s4-2" style="justify-content: flex-start; padding-top: 4px;">
+                <div class="mock-gh-nav">
+                  <div style="display: flex; align-items: center; gap: 10px; color: #1F2328; font-weight: 800; font-size: 14px;">
+                    <span>🐙</span>
+                    <span>Products</span>
+                    <span style="color: #656D76; font-weight: 500; font-size: 12.5px;">Developers</span>
+                    <span style="color: #656D76; font-weight: 500; font-size: 12.5px;">Pricing</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 12.5px; color: #1F2328; font-weight: 600;">Sign in</span>
+                    <span class="mock-gh-signup-black pulse-target">Sign up</span>
+                  </div>
+                </div>
+
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px;">
+                  <div style="font-size: 28px; font-weight: 900; color: #1F2328; letter-spacing: -0.03em; line-height: 1.15; text-align: center;">
+                    Software still starts<br>with you
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                    <span style="padding: 9px 14px; border: 1px solid #D0D7DE; border-radius: 8px; color: #656D76; font-size: 13px; background: #F6F8FA;">Enter your email</span>
+                    <span class="mock-gh-green-btn pulse-target">Sign up for GitHub</span>
+                  </div>
+                  <p style="font-size: 12.5px; color: #656D76;">กดปุ่ม <b>Sign up</b> มุมขวาบน หรือปุ่มสีเขียว <b>Sign up for GitHub</b></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>STEP 8–10 // ตรวจสอบ URL บนแถบที่อยู่ให้เป็น https://github.com เสมอก่อนสมัคร</span>
+        <span>สไลด์ 4 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 5: ขั้นตอนที่ 11–13 (เชื่อมต่อด้วย Google)
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill">STEP 11 – 13</span>
+          <h2 class="slide-h2">สมัครแบบรวดเร็วด้วย "Continue with Google"</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="sim-layout">
+          <div class="step-list-panel">
+            <div class="step-controls-bar">
+              <button class="play-sim-btn" id="playBtnS5" onclick="toggleAutoPlay('s5')">▶ เล่นแอนิเมชันอัตโนมัติ</button>
+            </div>
+
+            <button class="step-item-btn active" data-sim="s5" data-step="0" onclick="setSimStep('s5', 0)">
+              <span class="step-num-badge">11</span>
+              <div>
+                <div class="step-item-title">กด "Continue with Google"</div>
+                <div class="step-item-sub">เลือกสมัครผ่านบัญชี Google (ไม่ต้องตั้งรหัสผ่านใหม่!)</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s5" data-step="1" onclick="setSimStep('s5', 1)">
+              <span class="step-num-badge">12</span>
+              <div>
+                <div class="step-item-title">เลือกบัญชี Gmail ของเรา</div>
+                <div class="step-item-sub">คลิกที่ชื่อและอีเมลที่เราล็อกอินไว้ในขั้นตอนที่ 5</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s5" data-step="2" onclick="setSimStep('s5', 2)">
+              <span class="step-num-badge">13</span>
+              <div>
+                <div class="step-item-title">กดปุ่ม "ดำเนินการต่อ"</div>
+                <div class="step-item-sub">อนุญาตให้ Google ส่งชื่อและอีเมลไปสร้างบัญชี GitHub</div>
+              </div>
+            </button>
+
+            <div class="tip-callout">
+              <strong>ข้อดีของการใช้ Google:</strong> ไม่ต้องพิมพ์อีเมลซ้ำ ไม่ต้องจำรหัสผ่านหลายชุด และยืนยันตัวตนได้ไวกว่ามาก!
+            </div>
+          </div>
+
+          <div class="browser-stage">
+            <div class="browser-chrome-bar">
+              <div class="traffic-lights">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+              </div>
+              <div class="browser-url-bar" id="s5UrlBar">🔒 github.com/signup</div>
+              <span class="incognito-pill active-glow">🕵️ Incognito</span>
+            </div>
+
+            <div class="browser-viewport light-mode-page" id="s5Viewport">
+              <!-- Scene 0: Step 11 Continue with Google -->
+              <div class="sim-scene active" data-sim-scene="s5-0">
+                <div class="mock-gh-oauth-card">
+                  <div style="font-size: 18px; font-weight: 800;">Sign up for GitHub</div>
+                  <div class="mock-google-continue-btn pulse-target">
+                    <span style="font-weight: 900; color: #4285F4; font-size: 16px;">G</span>
+                    <span>Continue with Google</span>
+                  </div>
+                  <div class="mock-google-continue-btn" style="opacity: 0.45;">
+                    <span></span>
+                    <span>Continue with Apple</span>
+                  </div>
+                  <div style="text-align: center; font-size: 12px; color: #656D76;">──────── or ────────</div>
+                  <div style="height: 32px; background: #F6F8FA; border: 1px solid #D0D7DE; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #8C959F;">Email (ข้ามส่วนนี้ได้เลย)</div>
+                </div>
+              </div>
+
+              <!-- Scene 1: Step 12 Choose Google Account -->
+              <div class="sim-scene" data-sim-scene="s5-1">
+                <div class="mock-g-card" style="max-width: 460px;">
+                  <div style="font-size: 12px; color: #BDC1C6; border-bottom: 1px solid #3C4043; padding-bottom: 8px;">
+                    <b style="color: #4285F4;">G</b> ลงชื่อเข้าใช้ด้วย Google
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+                    <div>
+                      <div style="font-size: 20px; font-weight: 700;">เลือกบัญชี</div>
+                      <div style="font-size: 12.5px; color: #9AA0A6;">ไปยัง <span style="color: #8AB4F8;">GitHub</span></div>
+                    </div>
+                    <div class="mock-account-row pulse-target" style="flex: 1; min-width: 220px;">
+                      <span style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #34C759, #007AFF); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">SD</span>
+                      <div>
+                        <div style="font-size: 13.5px; font-weight: 700;">SD Computer</div>
+                        <div style="font-size: 11.5px; color: #9AA0A6;">sdcomputer2536@gmail.com</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Step 13 Confirm & Continue -->
+              <div class="sim-scene" data-sim-scene="s5-2">
+                <div class="mock-g-card" style="max-width: 460px;">
+                  <div style="font-size: 12px; color: #BDC1C6; border-bottom: 1px solid #3C4043; padding-bottom: 8px;">
+                    <b style="color: #4285F4;">G</b> ลงชื่อเข้าใช้ด้วย Google
+                  </div>
+                  <div style="font-size: 19px; font-weight: 700;">ลงชื่อเข้าใช้งานใน GitHub</div>
+                  <div style="font-size: 12.5px; color: #BDC1C6; line-height: 1.5;">
+                    Google จะอนุญาตให้ <span style="color: #8AB4F8;">GitHub</span> เข้าถึงชื่อ รูปโปรไฟล์ และอีเมลของคุณ (`sdcomputer2536@gmail.com`)
+                  </div>
+                  <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+                    <span style="padding: 8px 18px; border-radius: 999px; border: 1px solid #5F6368; font-size: 13px; color: #BDC1C6;">ยกเลิก</span>
+                    <span class="pulse-target" style="padding: 8px 22px; border-radius: 999px; border: 1.5px solid #8AB4F8; background: rgba(138,180,248,0.18); font-size: 13px; font-weight: 700; color: #8AB4F8;">ดำเนินการต่อ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>STEP 11–13 // เมื่อกด "ดำเนินการต่อ" ระบบจะพาเรากลับมาหน้าตั้งชื่อ Username บน GitHub</span>
+        <span>สไลด์ 5 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 6: ขั้นตอนที่ 14 & 16 (ตั้ง Username & Create account)
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill green">STEP 14 &amp; 16</span>
+          <h2 class="slide-h2">ตั้งชื่อ Username สุดเท่ &amp; กด Create account</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="username-grid">
+          <!-- ซ้าย: กติกา + ช่องทดลองตั้งชื่อสด -->
+          <div class="rule-card">
+            <h3 style="font-size: 17px; font-weight: 800; color: var(--ios-label);">กติกาการตั้ง Username บน GitHub</h3>
+            <ul class="rule-list">
+              <li>✅ ใช้ได้เฉพาะ <b>ภาษาอังกฤษ (a-z)</b>, <b>ตัวเลข (0-9)</b> และ <b>ขีดกลาง (-)</b></li>
+              <li>❌ ห้ามพิมพ์ภาษาไทย ห้ามเว้นวรรค ห้ามมีอักษรพิเศษ (@, _, !)</li>
+              <li>❌ ห้ามขึ้นต้นหรือลงท้ายด้วยขีดกลาง (-)</li>
+              <li>💡 แนะนำให้ตั้งสั้นๆ จำง่าย เช่น <code style="background: var(--ios-fill); padding: 2px 6px; border-radius: 6px;">sdcode36</code></li>
+            </ul>
+
+            <div class="uname-input-wrap">
+              <label for="liveUnameInput" style="font-size: 13px; font-weight: 800; color: var(--ios-blue);">🧪 ทดลองตั้งชื่อ Username ตรงนี้ได้เลย!</label>
+              <input id="liveUnameInput" class="uname-input valid" type="text" value="sdcode36" placeholder="ลองพิมพ์ชื่อ เช่น somchai-dev" oninput="validateUsername(this.value)">
+              <div id="liveUnameFeedback" class="uname-feedback ok">✓ ชื่อนี้ถูกต้องตามกติกา GitHub! ใช้ได้เลย</div>
+              <div class="preset-chips">
+                <span style="font-size: 12px; color: var(--ios-secondary); align-self: center;">ลองกดตัวอย่าง:</span>
+                <button type="button" class="preset-chip" onclick="tryPresetName('sdcode36')">sdcode36</button>
+                <button type="button" class="preset-chip" onclick="tryPresetName('sdcomputer2536-a11y')">sdcomputer2536-a11y</button>
+                <button type="button" class="preset-chip" onclick="tryPresetName('เด็กคอม 01')">เด็กคอม 01 (ผิด)</button>
+                <button type="button" class="preset-chip" onclick="tryPresetName('-hero-')">-hero- (ผิด)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ขวา: หน้าฟอร์ม Sign up for GitHub จำลองแบบเรียลไทม์ -->
+          <div style="display: flex; justify-content: center;">
+            <div class="mock-gh-oauth-card" style="max-width: 440px;">
+              <div style="font-size: 19px; font-weight: 800;">Sign up for GitHub</div>
+
+              <div>
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">Email</div>
+                <div style="background: #F6F8FA; border: 1px solid #D0D7DE; border-radius: 8px; padding: 9px 12px; font-size: 13.5px; color: #656D76;">
+                  sdcomputer2536@gmail.com
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">Username*</div>
+                <div id="mockUnameField" style="background: #FFFFFF; border: 2px solid #1F883D; border-radius: 8px; padding: 9px 12px; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; font-family: monospace;">
+                  <span id="mockUnameText">sdcode36</span>
+                  <span id="mockUnameIcon" style="color: #1F883D; font-size: 16px;">✔</span>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">Your Country/Region*</div>
+                <div style="background: #FFFFFF; border: 1px solid #D0D7DE; border-radius: 8px; padding: 9px 12px; font-size: 13.5px; display: flex; justify-content: space-between;">
+                  <span>Thailand</span>
+                  <span>▾</span>
+                </div>
+              </div>
+
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #656D76;">
+                <input type="checkbox" checked style="accent-color: #0969DA;">
+                <span>Receive occasional product updates and announcements</span>
+              </label>
+
+              <div class="mock-gh-green-btn pulse-target" style="width: 100%; padding: 11px;">
+                Create account ›
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>STEP 14 &amp; 16 // สังเกตเครื่องหมายถูกสีเขียว (✔) หลังช่อง Username ก่อนกดปุ่ม Create account</span>
+        <span>สไลด์ 6 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 7: ขั้นตอนที่ 15 & 17 (คู่มือรับมือ Error ในห้องคอมฯ!)
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill red">STEP 15 &amp; 17 // TROUBLESHOOTING</span>
+          <h2 class="slide-h2">🆘 เจอหน้านี้ไม่ต้องตกใจ! วิธีแก้ Error ยอดฮิตในห้องคอมฯ</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="error-grid">
+          <!-- Error 1: Too many requests (Step 15) -->
+          <div class="error-card">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="step-pill red">ปัญหาที่ 1 (Step 15)</span>
+              <span style="font-size: 12px; font-weight: 700; color: var(--ios-secondary);">พบบ่อยมากเวลาสมัครพร้อมกันทั้งห้อง!</span>
+            </div>
+
+            <div class="mock-err-screen rate-limit">
+              <div style="font-size: 26px; font-weight: 900; color: #CF222E; line-height: 1.1;">Too many<br>requests</div>
+              <div style="font-size: 11.5px; color: #57606A;">You have exceeded a secondary rate limit.</div>
+              <div style="font-size: 11px; color: #6E7781;">Please wait a few minutes before you try again</div>
+            </div>
+
+            <div style="font-size: 13.5px; color: var(--ios-secondary); line-height: 1.45;">
+              <b style="color: var(--ios-label);">สาเหตุ:</b> ทั้งห้องใช้เน็ตโรงเรียนเดียวกัน กดสมัครพร้อมกันหลายสิบคน ระบบ GitHub จึงชะลอไว้ชั่วคราว
+            </div>
+
+            <div class="err-fix-steps">
+              <div class="err-fix-row"><span class="err-fix-num">1</span> ใจเย็นๆ <b>อย่ารัวกด Refresh (F5)</b></div>
+              <div class="err-fix-row"><span class="err-fix-num">2</span> รอประมาณ <b>1–3 นาที</b> หรือสลับกันกดทีละแถว</div>
+              <div class="err-fix-row"><span class="err-fix-num">3</span> กดย้อนกลับแล้วลองกด <b>Create account</b> ใหม่</div>
+            </div>
+          </div>
+
+          <!-- Error 2: What? (Step 17) -->
+          <div class="error-card">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="step-pill orange">ปัญหาที่ 2 (Step 17)</span>
+              <span style="font-size: 12px; font-weight: 700; color: var(--ios-secondary);">หน้าจอดำขึ้นคำว่า What?</span>
+            </div>
+
+            <div class="mock-err-screen what-err">
+              <div style="font-size: 28px; font-weight: 900; color: #FFFFFF;">What?</div>
+              <div style="font-size: 11.5px; color: #8B949E; max-width: 280px;">Your browser did something unexpected. Please try again. If the error continues, try disabling all browser extensions.</div>
+            </div>
+
+            <div style="font-size: 13.5px; color: var(--ios-secondary); line-height: 1.45;">
+              <b style="color: var(--ios-label);">สาเหตุ:</b> เบราว์เซอร์ส่งข้อมูลสะดุด หรือมีส่วนขยาย (Extensions) ขวางการทำงานตอนสมัคร
+            </div>
+
+            <div class="err-fix-steps">
+              <div class="err-fix-row"><span class="err-fix-num">1</span> กด <b>Refresh (F5)</b> หรือย้อนกลับแล้วลองใหม่อีกครั้ง</div>
+              <div class="err-fix-row"><span class="err-fix-num">2</span> ถ้ายังไม่หาย ให้ปิดแล้วเปิด <b>Incognito ใหม่</b></div>
+              <div class="err-fix-row"><span class="err-fix-num">3</span> ตรวจสอบว่าไม่ได้เปิดส่วนขยายแปลกๆ ใน Chrome</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>TIP // การสมัคร GitHub ในห้องเรียนให้ทยอยกดทีละแถวจะช่วยลดปัญหา Too many requests ได้ดีมาก!</span>
+        <span>สไลด์ 7 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 8: ขั้นตอนที่ 18–19 (สำเร็จ! Dashboard & Sign out)
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill green">STEP 18 – 19 // MISSION COMPLETE</span>
+          <h2 class="slide-h2">🎉 ยินดีต้อนรับสู่ GitHub! &amp; เช็กลิสต์ก่อนเลิกเรียน</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="final-grid">
+          <!-- ซ้าย: หน้า GitHub Dashboard จำลอง (คลิกรูปโปรไฟล์เปิดเมนูได้!) -->
+          <div class="gh-dash-mock">
+            <div class="gh-dash-topbar">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 18px;">🐙</span>
+                <span style="font-size: 13.5px; font-weight: 800;">Dashboard</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 11.5px; color: #8B949E; border: 1px solid #30363D; padding: 3px 10px; border-radius: 6px;">Type / to search</span>
+                <button type="button" class="gh-avatar-btn pulse-target" id="ghAvatarBtn" onclick="toggleProfileMenu()" title="คลิกเพื่อเปิดเมนูโปรไฟล์ (Step 19)">SD</button>
+              </div>
+            </div>
+
+            <!-- เมนูโปรไฟล์ (Step 19) -->
+            <div class="gh-profile-dropdown open" id="ghProfileDropdown">
+              <div class="gh-dd-item" style="font-weight: 800; border-bottom: 1px solid #30363D; padding-bottom: 8px; margin-bottom: 2px;">
+                <span style="width: 22px; height: 22px; border-radius: 50%; background: #E2B93B; color: #1F2328; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900;">SD</span>
+                <span id="dashMenuUname">sdcode36</span>
+              </div>
+              <div class="gh-dd-item">👤 Profile</div>
+              <div class="gh-dd-item">📁 Repositories</div>
+              <div class="gh-dd-item">⭐ Stars</div>
+              <div class="gh-dd-item">⚙️ Settings</div>
+              <div class="gh-dd-item signout">🚪 Sign out (กดก่อนเลิกเรียน!)</div>
+            </div>
+
+            <div style="flex: 1; padding: 24px 22px; display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+              <div style="font-size: 22px; font-weight: 800; color: #FFFFFF;">
+                🎉 Welcome to GitHub, <span id="dashWelcomeUname" style="color: #3FB950;">sdcode36</span>!
+              </div>
+              <div style="background: #161B22; border: 1px solid #30363D; border-radius: 12px; padding: 14px; max-width: 340px;">
+                <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Getting started</div>
+                <div style="font-size: 12px; color: #8B949E; margin-bottom: 10px;">Create your first code project — เตรียมพร้อมสำหรับสัปดาห์หน้า!</div>
+                <span class="mock-gh-green-btn" style="padding: 6px 14px; font-size: 12px;">Create project</span>
+              </div>
+              <div style="font-size: 12px; color: #8B949E;">
+                👆 ลองคลิกที่ <b>รูปโปรไฟล์มุมขวาบน</b> เพื่อเปิด/ปิดเมนู (Step 19)
+              </div>
+            </div>
+          </div>
+
+          <!-- ขวา: เช็กลิสต์ภารกิจ -->
+          <div class="checklist-card">
+            <h3 style="font-size: 16.5px; font-weight: 800; color: var(--ios-label);">เช็กลิสต์ภารกิจ Week 4</h3>
+            <p style="font-size: 12.5px; color: var(--ios-secondary); margin-bottom: 4px;">คลิกติ๊กทีละข้อเมื่อทำสำเร็จครบแล้ว:</p>
+
+            <button type="button" class="check-item" onclick="toggleMissionCheck(this)">
+              <span class="check-box">✓</span>
+              <span>เปิด Chrome โหมด Incognito (Ctrl+Shift+N)</span>
+            </button>
+
+            <button type="button" class="check-item" onclick="toggleMissionCheck(this)">
+              <span class="check-box">✓</span>
+              <span>สมัคร GitHub ด้วย Google &amp; เข้าหน้า Dashboard</span>
+            </button>
+
+            <button type="button" class="check-item" onclick="toggleMissionCheck(this)">
+              <span class="check-box">✓</span>
+              <span>จดจำ Username ของตัวเองไว้ใช้สัปดาห์หน้า</span>
+            </button>
+
+            <button type="button" class="check-item" onclick="toggleMissionCheck(this)">
+              <span class="check-box">✓</span>
+              <span>กด Sign out &amp; ปิดหน้าต่าง Incognito ก่อนเลิกเรียน</span>
+            </button>
+
+            <div class="celebrate-banner" id="celebrateBanner">
+              🏆 เยี่ยมมาก! พร้อมอัปโหลดเว็บขึ้น GitHub ในสัปดาห์หน้าแล้ว!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>STEP 18–19 // สมัครเสร็จแล้ว! กด "ถัดไป" เพื่อเริ่ม Part 2: อัปโหลดเว็บจาก VS Code ขึ้น GitHub &amp; เปิด GitHub Pages</span>
+        <span>สไลด์ 8 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 9 (Part 2): VS Code & คำสั่ง cd web + Tab
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill blue">PART 2 // STEP 1 – 2</span>
+          <h2 class="slide-h2">เปิด VS Code &amp; ย้าย Terminal เข้าโฟลเดอร์ web creator</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="sim-layout">
+          <div class="step-list-panel">
+            <div class="step-controls-bar">
+              <button class="play-sim-btn" id="playBtnS9" onclick="toggleAutoPlay('s9')">▶ เล่นแอนิเมชันอัตโนมัติ</button>
+            </div>
+
+            <button class="step-item-btn active" data-sim="s9" data-step="0" onclick="setSimStep('s9', 0)">
+              <span class="step-num-badge">1</span>
+              <div>
+                <div class="step-item-title">ไปที่โปรแกรม VS Code</div>
+                <div class="step-item-sub">เปิดงานโฟลเดอร์ <b>web creator</b> (มี index.html + images) และเปิดหน้าต่าง Terminal ด้านล่าง</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s9" data-step="1" onclick="setSimStep('s9', 1)">
+              <span class="step-num-badge">2.1</span>
+              <div>
+                <div class="step-item-title">สังเกตตำแหน่งใน Terminal</div>
+                <div class="step-item-sub">ถ้ายังขึ้น <code>C:\Users\student\Web&gt;</code> แปลว่ายังไม่ได้เข้าไปในโฟลเดอร์งาน!</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s9" data-step="2" onclick="setSimStep('s9', 2)">
+              <span class="step-num-badge">2.2</span>
+              <div>
+                <div class="step-item-title">พิมพ์ cd web ➜ กด Tab ➜ Enter</div>
+                <div class="step-item-sub">กดปุ่ม <b>Tab</b> บนคีย์บอร์ด ระบบจะเติม <code>"web creator"</code> ให้อัตโนมัติ!</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s9" data-step="3" onclick="setSimStep('s9', 3)">
+              <span class="step-num-badge">✓</span>
+              <div>
+                <div class="step-item-title">เข้าโฟลเดอร์ web creator สำเร็จ!</div>
+                <div class="step-item-sub">สังเกตด้านหน้าจะเปลี่ยนเป็น <code>...Web\web creator&gt;</code> พร้อมใช้คำสั่ง Git</div>
+              </div>
+            </button>
+
+            <div class="tip-callout">
+              <strong>ทำไมต้องกด Tab?</strong> เพราะชื่อโฟลเดอร์ <code>web creator</code> มีเว้นวรรค การกดปุ่ม <b>Tab</b> จะเติมเครื่องหมายคำพูด <code>".\web creator"</code> ให้เป๊ะ ไม่พิมพ์ผิด!
+            </div>
+          </div>
+
+          <!-- ขวา: VS Code + Terminal Mock -->
+          <div class="vscode-mock">
+            <div class="vscode-titlebar">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+                <span style="margin-left: 6px; font-weight: 700;">index.html — web creator — Visual Studio Code</span>
+              </div>
+              <span style="color: #3FB950; font-weight: 700;">VS Code</span>
+            </div>
+
+            <div class="vscode-workspace">
+              <div class="vscode-sidebar">
+                <div style="font-size: 10.5px; color: #8E8E93; font-weight: 700; margin-bottom: 4px;">EXPLORER</div>
+                <div class="vscode-tree-item">▾ 📁 Web</div>
+                <div class="vscode-tree-item active" style="padding-left: 16px;">▾ 📁 web creator</div>
+                <div class="vscode-tree-item" style="padding-left: 28px;">▸ 📁 images</div>
+                <div class="vscode-tree-item" style="padding-left: 28px; color: #E2B93B;">&lt;/&gt; index.html</div>
+              </div>
+
+              <div class="vscode-main-pane">
+                <div class="vscode-editor-mini">
+                  <div><span style="color:#569CD6;">&lt;h1&gt;</span><span style="color:#FFFFFF;">valhein</span><span style="color:#569CD6;">&lt;/h1&gt;</span></div>
+                  <div><span style="color:#569CD6;">&lt;img</span> <span style="color:#9CDCFE;">class</span>=<span style="color:#CE9178;">"hero-img"</span> <span style="color:#9CDCFE;">src</span>=<span style="color:#CE9178;">"images/valhein.png"</span><span style="color:#569CD6;">&gt;</span></div>
+                </div>
+
+                <div class="vscode-terminal" id="s9Viewport">
+                  <div class="term-tabs">
+                    <span>Problems</span>
+                    <span>Output</span>
+                    <span class="active-tab">Terminal</span>
+                  </div>
+
+                  <!-- Scene 0 -->
+                  <div class="sim-scene active" data-sim-scene="s9-0" style="align-items: flex-start; justify-content: flex-start;">
+                    <div class="term-line"><span class="term-prompt">C:\Users\student\Web&gt;</span><span class="typing-cursor"></span></div>
+                    <div style="margin-top: 12px; background: rgba(0,122,255,0.16); border: 1px solid #0A84FF; border-radius: 10px; padding: 10px 12px; color: #FFFFFF; font-size: 12.5px; font-family: inherit;">
+                      💡 เปิดเมนูด้านบน <b>Terminal ➜ New Terminal</b> (หรือกด <b>Ctrl + `</b>)
+                    </div>
+                  </div>
+
+                  <!-- Scene 1 -->
+                  <div class="sim-scene" data-sim-scene="s9-1" style="align-items: flex-start; justify-content: flex-start;">
+                    <div class="term-line">
+                      <span class="pulse-target" style="background: rgba(255,149,0,0.22); border-radius: 6px; padding: 2px 6px; color: #FF9F0A; font-weight: 800;">C:\Users\student\Web&gt;</span>
+                    </div>
+                    <div style="margin-top: 12px; background: rgba(255,149,0,0.14); border: 1px solid #FF9500; border-radius: 10px; padding: 10px 12px; color: #FFD60A; font-size: 12.5px; font-family: inherit;">
+                      ⚠️ สังเกต! ตอนนี้ยังอยู่แค่โฟลเดอร์ <b>Web</b> ยังไม่ได้เข้าไปใน <b>web creator</b>
+                    </div>
+                  </div>
+
+                  <!-- Scene 2 -->
+                  <div class="sim-scene" data-sim-scene="s9-2" style="align-items: flex-start; justify-content: flex-start;">
+                    <div class="term-line"><span class="term-prompt">C:\Users\student\Web&gt;</span> <span class="term-cmd">cd web</span><span class="typing-cursor"></span></div>
+                    <div class="kbd-combo" style="margin: 10px 0;">
+                      <span class="kbd-key" style="font-size: 14px; padding: 7px 14px;">Tab ⇥</span>
+                      <span class="kbd-plus">➜</span>
+                      <span class="kbd-key" style="font-size: 14px; padding: 7px 14px;">Enter ↵</span>
+                    </div>
+                    <div class="term-line" style="color: #58A6FF;">ระบบเติมให้อัตโนมัติ: <span class="term-cmd">cd "web creator"</span></div>
+                  </div>
+
+                  <!-- Scene 3 -->
+                  <div class="sim-scene" data-sim-scene="s9-3" style="align-items: flex-start; justify-content: flex-start;">
+                    <div class="term-line"><span class="term-prompt">C:\Users\student\Web&gt;</span> <span class="term-cmd">cd "web creator"</span></div>
+                    <div class="term-line">
+                      <span class="pulse-target" style="background: rgba(48,209,88,0.2); border-radius: 6px; padding: 2px 8px; color: #3FB950; font-weight: 800;">C:\Users\student\Web\web creator&gt;</span><span class="typing-cursor"></span>
+                    </div>
+                    <div class="term-ok" style="margin-top: 10px;">✔ เข้ามาในโฟลเดอร์ web creator เรียบร้อยแล้ว!</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>PART 2 // STEP 1–2: จำง่ายๆ พิมพ์ cd web ➜ กด Tab ➜ กด Enter</span>
+        <span>สไลด์ 9 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 10 (Part 2): สร้าง Repository ใหม่บน GitHub
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill green">PART 2 // STEP 3 – 5</span>
+          <h2 class="slide-h2">สร้าง Repository ใหม่บน GitHub (กล่องเก็บโปรเจกต์)</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="sim-layout">
+          <div class="step-list-panel">
+            <div class="step-controls-bar">
+              <button class="play-sim-btn" id="playBtnS10" onclick="toggleAutoPlay('s10')">▶ เล่นแอนิเมชันอัตโนมัติ</button>
+            </div>
+
+            <button class="step-item-btn active" data-sim="s10" data-step="0" onclick="setSimStep('s10', 0)">
+              <span class="step-num-badge">3</span>
+              <div>
+                <div class="step-item-title">คลิกโลโก้มุมขวาบน ➜ Repositories</div>
+                <div class="step-item-sub">กลับไปหน้าเว็บ GitHub แล้วเปิดเมนูโปรไฟล์เลือก Repositories</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s10" data-step="1" onclick="setSimStep('s10', 1)">
+              <span class="step-num-badge">4</span>
+              <div>
+                <div class="step-item-title">กดปุ่มสีเขียว "New"</div>
+                <div class="step-item-sub">เพื่อสร้างที่เก็บโค้ดโปรเจกต์ใหม่ของตัวเอง</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s10" data-step="2" onclick="setSimStep('s10', 2)">
+              <span class="step-num-badge">5</span>
+              <div>
+                <div class="step-item-title">ตั้งชื่อ myhero ➜ Create repository</div>
+                <div class="step-item-sub">พิมพ์ชื่อภาษาอังกฤษ (เช่น myhero) เลือก Public แล้วกดปุ่มสีเขียว</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s10" data-step="3" onclick="setSimStep('s10', 3)">
+              <span class="step-num-badge">6</span>
+              <div>
+                <div class="step-item-title">ได้หน้าคำสั่ง Quick setup!</div>
+                <div class="step-item-sub">สังเกตกล่องคำสั่งด้านล่าง เราจะก๊อปปี้ทีละบรรทัดไปใส่ใน VS Code</div>
+              </div>
+            </button>
+
+            <div class="tip-callout">
+              <strong>สำคัญมาก!</strong> ต้องตั้งค่า Visibility เป็น <b>Public</b> และ <b>ไม่ต้องติ๊ก Add README</b> เพื่อให้เว็บเปิด GitHub Pages ฟรีได้!
+            </div>
+          </div>
+
+          <!-- ขวา: GitHub Mock -->
+          <div class="browser-stage">
+            <div class="browser-chrome-bar">
+              <div class="traffic-lights">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+              </div>
+              <div class="browser-url-bar" id="s10UrlBar">🔒 github.com</div>
+              <span class="incognito-pill active-glow">🐙 GitHub</span>
+            </div>
+
+            <div class="browser-viewport" id="s10Viewport" style="background: #0D1117;">
+              <!-- Scene 0: Step 3 Profile -> Repositories -->
+              <div class="sim-scene active" data-sim-scene="s10-0">
+                <div style="width: 240px; background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; text-align: left;">
+                  <div style="font-size: 13px; font-weight: 800; padding-bottom: 8px; border-bottom: 1px solid #30363D;">🟡 sdcode36</div>
+                  <div style="padding: 7px 10px; font-size: 13px; color: #8B949E;">👤 Profile</div>
+                  <div class="pulse-target" style="padding: 8px 10px; font-size: 13.5px; font-weight: 800; background: rgba(56,139,253,0.18); border-radius: 8px; color: #58A6FF; justify-content: flex-start;">📁 Repositories</div>
+                  <div style="padding: 7px 10px; font-size: 13px; color: #8B949E;">⭐ Stars</div>
+                </div>
+              </div>
+
+              <!-- Scene 1: Step 4 Click New -->
+              <div class="sim-scene" data-sim-scene="s10-1">
+                <div style="width: 100%; max-width: 460px; background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                    <div style="flex: 1; background: #0D1117; border: 1px solid #30363D; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: #8B949E; text-align: left;">Find a repository...</div>
+                    <span class="mock-gh-green-btn pulse-target" style="padding: 8px 16px;">📘 New</span>
+                  </div>
+                  <div style="text-align: center; padding: 18px 0; color: #8B949E; font-size: 13px;">
+                    sdcode36 doesn't have any repositories yet.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Step 5 Create a new repository -->
+              <div class="sim-scene" data-sim-scene="s10-2">
+                <div style="width: 100%; max-width: 460px; background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 18px; text-align: left; display: flex; flex-direction: column; gap: 12px;">
+                  <div style="font-size: 16px; font-weight: 800;">Create a new repository</div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="background: #21262D; border: 1px solid #30363D; padding: 7px 10px; border-radius: 8px; font-size: 13px;">sdcode36</span>
+                    <span>/</span>
+                    <span style="flex: 1; background: #0D1117; border: 1.5px solid #3FB950; padding: 7px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; font-family: monospace;">myhero</span>
+                  </div>
+                  <div style="font-size: 12px; color: #3FB950; font-weight: 700;">✔ myhero is available.</div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; background: #0D1117; border: 1px solid #30363D; border-radius: 10px; padding: 9px 12px; font-size: 12.5px;">
+                    <span>Choose visibility</span>
+                    <span style="background: #21262D; padding: 3px 10px; border-radius: 6px; font-weight: 700; color: #58A6FF;">🌍 Public</span>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end;">
+                    <span class="mock-gh-green-btn pulse-target">Create repository</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 3: Step 6 Quick setup commands -->
+              <div class="sim-scene" data-sim-scene="s10-3">
+                <div style="width: 100%; max-width: 470px; background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 16px; text-align: left; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="font-size: 13.5px; font-weight: 800; color: #58A6FF;">…or create a new repository on the command line</div>
+                  <div style="background: #0D1117; border: 1px solid #30363D; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12px; line-height: 1.75; color: #E6EDF3;">
+                    <div style="color: #8B949E; text-decoration: line-through;">echo "# myhero" &gt;&gt; README.md  (ไม่ต้องใช้!)</div>
+                    <div><span style="color: #3FB950;">git init</span></div>
+                    <div><span style="color: #FFD60A;">git add .</span> <span style="color: #8B949E;">(เปลี่ยนจาก README.md เป็นจุด .)</span></div>
+                    <div>git commit -m "first commit"</div>
+                    <div>git branch -M main</div>
+                    <div>git remote add origin https://github.com/sdcode36/myhero.git</div>
+                    <div><span style="color: #58A6FF;">git push -u origin main</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>PART 2 // STEP 3–5: ตั้งชื่อ Repo เป็นภาษาอังกฤษสั้นๆ (เช่น myhero) และเลือก Public</span>
+        <span>สไลด์ 10 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 11 (Part 2): 6 คำสั่ง Git ส่งโค้ดขึ้น GitHub (Interactive Terminal)
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill orange">PART 2 // STEP 6.1 – 6.6</span>
+          <h2 class="slide-h2">6 คำสั่ง Git ส่งเว็บจาก VS Code ขึ้น GitHub!</h2>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="top-btn" onclick="resetGit6Terminal()">↺ ล้างจอ Terminal</button>
+          <button class="play-sim-btn" id="playBtnGit6" style="padding: 6px 14px; font-size: 13px;" onclick="toggleGit6AutoRun()">▶ รันทีละคำสั่งอัตโนมัติ</button>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="git6-layout">
+          <!-- ซ้าย: 6 คำสั่ง กดคลิกเพื่อจำลองรัน หรือกดคัดลอกได้เลย -->
+          <div class="git6-cmd-list">
+            <div class="git6-card active" data-git6="0" onclick="runGit6Step(0)">
+              <div>
+                <div class="git6-code">6.1  git init</div>
+                <div class="git6-desc">เริ่มต้นเปิดระบบ Git ในโฟลเดอร์ web creator</div>
+              </div>
+              <button type="button" class="copy-mini-btn" onclick="event.stopPropagation(); copyGitCmd('git init', this)">คัดลอก</button>
+            </div>
+
+            <div class="git6-card" data-git6="1" onclick="runGit6Step(1)">
+              <div>
+                <div class="git6-code">6.2  git add .</div>
+                <div class="git6-desc">เลือกไฟล์ทั้งหมด (index.html + images) <b>ไม่ต้องเอา README.md!</b></div>
+              </div>
+              <button type="button" class="copy-mini-btn" onclick="event.stopPropagation(); copyGitCmd('git add .', this)">คัดลอก</button>
+            </div>
+
+            <div class="git6-card" data-git6="2" onclick="runGit6Step(2)">
+              <div>
+                <div class="git6-code">6.3  git commit -m "first commit"</div>
+                <div class="git6-desc">บันทึกจุดเซฟ (Save Point) แรกของโปรเจกต์</div>
+              </div>
+              <button type="button" class="copy-mini-btn" onclick="event.stopPropagation(); copyGitCmd('git commit -m &quot;first commit&quot;', this)">คัดลอก</button>
+            </div>
+
+            <div class="git6-card" data-git6="3" onclick="runGit6Step(3)">
+              <div>
+                <div class="git6-code">6.4  git branch -M main</div>
+                <div class="git6-desc">ตั้งชื่อสาขาหลัก (Branch) ให้เป็น main</div>
+              </div>
+              <button type="button" class="copy-mini-btn" onclick="event.stopPropagation(); copyGitCmd('git branch -M main', this)">คัดลอก</button>
+            </div>
+
+            <div class="git6-card" data-git6="4" onclick="runGit6Step(4)">
+              <div>
+                <div class="git6-code">6.5  git remote add origin https://github.com/sdcode36/myhero.git</div>
+                <div class="git6-desc">เชื่อมโฟลเดอร์เครื่องเรากับ Repo บน GitHub (เปลี่ยนเป็นชื่อตัวเอง!)</div>
+              </div>
+              <button type="button" class="copy-mini-btn" onclick="event.stopPropagation(); copyGitCmd('git remote add origin https://github.com/sdcode36/myhero.git', this)">คัดลอก</button>
+            </div>
+
+            <div class="git6-card" data-git6="5" onclick="runGit6Step(5)">
+              <div>
+                <div class="git6-code">6.6  git push -u origin main</div>
+                <div class="git6-desc">🚀 ส่งไฟล์ทั้งหมดขึ้น GitHub! (ครั้งแรกจะเด้งให้กดยืนยันล็อกอิน)</div>
+              </div>
+              <button type="button" class="copy-mini-btn" onclick="event.stopPropagation(); copyGitCmd('git push -u origin main', this)">คัดลอก</button>
+            </div>
+          </div>
+
+          <!-- ขวา: จอจำลอง Terminal ที่แสดงผลลัพธ์ทีละคำสั่ง -->
+          <div class="vscode-mock" style="min-height: 360px;">
+            <div class="vscode-titlebar">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+                <span style="margin-left: 6px; font-weight: 700;">Terminal — web creator</span>
+              </div>
+              <span style="color: #FFD60A; font-weight: 700;">คลิกคำสั่งซ้ายเพื่อดูผลลัพธ์</span>
+            </div>
+            <div class="vscode-terminal" id="git6TerminalOut">
+              <div class="term-line"><span class="term-prompt">C:\Users\student\Web\web creator&gt;</span> <span class="term-cmd">git init</span></div>
+              <div class="term-out">Initialized empty Git repository in C:/Users/student/Web/web creator/.git/</div>
+              <div class="term-ok">✔ พร้อมแล้ว! คลิกคำสั่ง 6.2 ทางซ้าย หรือกด "▶ รันทีละคำสั่งอัตโนมัติ"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>NOTE // ข้อ 6.2 ต้องพิมพ์ git add . (มีเว้นวรรคก่อนจุด .) เพื่อเอาทั้ง index.html และโฟลเดอร์ images ขึ้นไปพร้อมกัน</span>
+        <span>สไลด์ 11 / 12</span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         สไลด์ 12 (Part 2): เปิด GitHub Pages & ทดสอบบน iPad / มือถือ!
+    ========================================== -->
+    <section class="slide">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="step-pill green">PART 2 // STEP 7 – 10</span>
+          <h2 class="slide-h2">🌍 เปิด GitHub Pages &amp; เปิดดูเว็บจริงบน iPad / มือถือ!</h2>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="sim-layout">
+          <div class="step-list-panel">
+            <div class="step-controls-bar">
+              <button class="play-sim-btn" id="playBtnS12" onclick="toggleAutoPlay('s12')">▶ เล่นแอนิเมชันอัตโนมัติ</button>
+            </div>
+
+            <button class="step-item-btn active" data-sim="s12" data-step="0" onclick="setSimStep('s12', 0)">
+              <span class="step-num-badge">7</span>
+              <div>
+                <div class="step-item-title">ไปที่ Settings ➜ เลือก Pages</div>
+                <div class="step-item-sub">ในหน้า Repo ของเรา กดแท็บ Settings ด้านบน แล้วเลือก Pages เมนูซ้าย</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s12" data-step="1" onclick="setSimStep('s12', 1)">
+              <span class="step-num-badge">8</span>
+              <div>
+                <div class="step-item-title">เปลี่ยน Branch จาก None ➜ main ➜ Save</div>
+                <div class="step-item-sub">เลือกกิ่ง main โฟลเดอร์ /(root) แล้วกดปุ่ม Save</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s12" data-step="2" onclick="setSimStep('s12', 2)">
+              <span class="step-num-badge">9</span>
+              <div>
+                <div class="step-item-title">รอ 1 นาที ➜ กด "Visit site"</div>
+                <div class="step-item-sub">รีเฟรชหน้าเว็บ จะขึ้นข้อความ "Your site is live at https://..."</div>
+              </div>
+            </button>
+
+            <button class="step-item-btn" data-sim="s12" data-step="3" onclick="setSimStep('s12', 3)">
+              <span class="step-num-badge">10</span>
+              <div>
+                <div class="step-item-title">🎉 ลองเปิดผ่าน iPad / มือถือ!</div>
+                <div class="step-item-sub">พิมพ์ลิงก์เว็บของเรา (เช่น s-gyver.github.io/myhero/) อวดเพื่อนได้เลย!</div>
+              </div>
+            </button>
+
+            <div class="tip-callout">
+              <strong>สูตรลิงก์เว็บของเรา:</strong><br>
+              <code>https://ชื่อผู้ใช้.github.io/ชื่อ-repo/</code>
+            </div>
+          </div>
+
+          <!-- ขวา: GitHub Pages Settings -> Live iPad Mock -->
+          <div class="browser-stage">
+            <div class="browser-chrome-bar">
+              <div class="traffic-lights">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+              </div>
+              <div class="browser-url-bar" id="s12UrlBar">🔒 github.com/sdcode36/myhero/settings/pages</div>
+              <span class="incognito-pill active-glow">🌍 Pages</span>
+            </div>
+
+            <div class="browser-viewport" id="s12Viewport" style="background: #0D1117;">
+              <!-- Scene 0: Step 7 Settings -> Pages -->
+              <div class="sim-scene active" data-sim-scene="s12-0">
+                <div style="width: 100%; max-width: 470px; background: #161B22; border: 1px solid #30363D; border-radius: 16px; overflow: hidden;">
+                  <div style="display: flex; gap: 14px; padding: 10px 16px; border-bottom: 1px solid #30363D; font-size: 12.5px; color: #8B949E;">
+                    <span>&lt;/&gt; Code</span>
+                    <span>Issues</span>
+                    <span>Actions</span>
+                    <span class="pulse-target" style="color: #FFFFFF; font-weight: 800; border-bottom: 2px solid #F78166; padding-bottom: 2px;">⚙️ Settings</span>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 150px 1fr; padding: 14px; gap: 14px; text-align: left;">
+                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #8B949E;">
+                      <div style="padding: 5px 8px;">⚙️ General</div>
+                      <div style="padding: 5px 8px;">👥 Collaborators</div>
+                      <div style="padding: 5px 8px;">🌿 Branches</div>
+                      <div class="pulse-target" style="padding: 6px 10px; background: rgba(56,139,253,0.18); border-left: 3px solid #58A6FF; border-radius: 6px; color: #FFFFFF; font-weight: 800; justify-content: flex-start;">📄 Pages</div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+                      <div style="font-size: 17px; font-weight: 800;">GitHub Pages</div>
+                      <div style="font-size: 12px; color: #8B949E;">เปิดให้เว็บไซต์ของเราออนไลน์บนอินเทอร์เน็ตฟรี!</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 1: Step 8 None -> main -> Save -->
+              <div class="sim-scene" data-sim-scene="s12-1">
+                <div style="width: 100%; max-width: 460px; background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 20px; text-align: left; display: flex; flex-direction: column; gap: 12px;">
+                  <div style="font-size: 17px; font-weight: 800;">Build and deployment</div>
+                  <div style="font-size: 12.5px; color: #8B949E;">Branch — เปลี่ยนจาก <b style="color:#FF7B72;">None</b> เป็น <b style="color:#3FB950;">main</b> แล้วกด Save</div>
+                  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span class="pulse-target" style="background: #21262D; border: 1.5px solid #3FB950; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 800; color: #3FB950;">🌿 main ▾</span>
+                    <span style="background: #21262D; border: 1px solid #30363D; padding: 8px 14px; border-radius: 8px; font-size: 13px; color: #E6EDF3;">📁 / (root) ▾</span>
+                    <span class="mock-gh-green-btn pulse-target" style="padding: 8px 18px;">Save</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Step 9 Wait 1 min -> Visit site -->
+              <div class="sim-scene" data-sim-scene="s12-2">
+                <div style="font-size: 13px; color: #8B949E; font-weight: 700;">⏳ รอประมาณ 1 นาที แล้วรีเฟรชหน้าเว็บ (F5)</div>
+                <div class="pages-progress-track"><div class="pages-progress-bar"></div></div>
+                <div style="width: 100%; max-width: 480px; background: #161B22; border: 1.5px solid #3FB950; border-radius: 14px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                  <div style="text-align: left;">
+                    <div style="font-size: 13.5px; font-weight: 800; color: #FFFFFF;">Your site is live at</div>
+                    <a href="https://s-gyver.github.io/myhero/" target="_blank" rel="noopener" style="font-size: 12.5px; color: #58A6FF; font-family: monospace;">https://s-gyver.github.io/myhero/</a>
+                  </div>
+                  <a href="https://s-gyver.github.io/myhero/" target="_blank" rel="noopener" class="pulse-target" style="text-decoration: none; background: #21262D; border: 1px solid #30363D; color: #FFFFFF; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 800;">↗ Visit site</a>
+                </div>
+              </div>
+
+              <!-- Scene 3: Step 10 Open on iPad! -->
+              <div class="sim-scene" data-sim-scene="s12-3">
+                <div class="ipad-frame">
+                  <div class="ipad-safari-bar">
+                    <span class="ipad-url-pill">🔒 s-gyver.github.io/myhero/</span>
+                  </div>
+                  <div class="ipad-screen">
+                    <div style="color: red; font-size: 28px; font-weight: 900; font-family: Tahoma, sans-serif; line-height: 1.1;">valhein</div>
+                    <img src="images/valhein.png" alt="Valhein" style="width: 120px; height: auto;">
+                    <div style="color: #4b0082; font-size: 11px; font-family: Tahoma, sans-serif;">ข้าเคยเป็นความหวังเพียงหนึ่งเดียวของมนุษยชาติในสงครามแวมไพร์ที่ยาวนานร่วมศตวรรษ</div>
+                    <img src="images/rov-logo.png" alt="RoV Logo" style="width: 66px; height: auto;">
+                  </div>
+                </div>
+                <div style="font-size: 13px; color: #3FB950; font-weight: 800;">🎉 เปิดดูบน iPad / มือถือได้จริงทั่วโลกแล้ว!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-strip">
+        <span>MISSION COMPLETE // ทดลองเปิดลิงก์จริง: https://s-gyver.github.io/myhero/ บน iPad หรือมือถือได้เลย!</span>
+        <span>สไลด์ 12 / 12</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- แถบควบคุมสไลด์ด้านล่างสุด -->
+  <footer class="bottombar">
+    <button id="prevBtn" class="slide-nav-btn" onclick="changeSlide(-1)">← ก่อนหน้า</button>
+    <div id="slideDots" class="slide-dots"></div>
+    <button id="nextBtn" class="slide-nav-btn" onclick="changeSlide(1)">ถัดไป →</button>
+  </footer>
+
+  <script>
+    // ===== ระบบจัดการสไลด์ =====
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterText = document.getElementById('slideCounterText');
+    let currentSlide = 0;
+
+    function initSlides() {
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'dot-btn' + (idx === currentSlide ? ' active' : '');
+        btn.innerText = idx + 1;
+        btn.title = `ไปสไลด์ที่ ${idx + 1}`;
+        btn.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(btn);
+      });
+      updateSlideUI();
+    }
+
+    function goToSlide(index) {
+      stopAllAutoPlays();
+      currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+      updateSlideUI();
+    }
+
+    function changeSlide(step) {
+      goToSlide(currentSlide + step);
+    }
+
+    function updateSlideUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+      const dotBtns = dotsContainer.querySelectorAll('.dot-btn');
+      dotBtns.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentSlide);
+      });
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+      counterText.innerText = `สไลด์ ${currentSlide + 1} / ${slides.length}`;
+
+      const activeDot = dotsContainer.querySelector('.dot-btn.active');
+      if (activeDot) {
+        activeDot.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const active = document.activeElement;
+      if (active && (active.isContentEditable || active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    // รองรับ Touch Swipe
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const stageEl = document.querySelector('.slide-stage');
+    if (stageEl) {
+      stageEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+      stageEl.addEventListener('touchend', (e) => {
+        const diffX = e.changedTouches[0].screenX - touchStartX;
+        const diffY = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+          if (diffX < 0) changeSlide(1);
+          else changeSlide(-1);
+        }
+      }, { passive: true });
+    }
+
+    // ===== Slide 1: Cover Flow Animation =====
+    let coverFlowIdx = 0;
+    function cycleCoverFlow() {
+      const nodes = document.querySelectorAll('#coverFlowNodes .w4-flow-node');
+      if (!nodes.length) return;
+      coverFlowIdx = (coverFlowIdx + 1) % nodes.length;
+      nodes.forEach((n, i) => n.classList.toggle('active', i === coverFlowIdx));
+    }
+    setInterval(() => {
+      if (currentSlide === 0) cycleCoverFlow();
+    }, 2200);
+
+    // ===== Slide 2: Concept Cards =====
+    function selectConcept(idx) {
+      const cards = document.querySelectorAll('#conceptCards .concept-card');
+      cards.forEach((c, i) => c.classList.toggle('active', i === idx));
+    }
+
+    // ===== Slides 3, 4, 5: Interactive Browser Simulators =====
+    const simMeta = {
+      s3: {
+        count: 5,
+        step: 0,
+        timer: null,
+        urls: [
+          'chrome://newtab',
+          'chrome://incognito',
+          '🔒 google.com',
+          '🔒 accounts.google.com/signin',
+          '🔒 google.com/?pli=1'
+        ],
+        light: [false, false, false, false, false]
+      },
+      s4: {
+        count: 3,
+        step: 0,
+        timer: null,
+        urls: [
+          '🔒 google.com',
+          '🔒 google.com/search?q=github',
+          '🔒 github.com'
+        ],
+        light: [false, false, true]
+      },
+      s5: {
+        count: 3,
+        step: 0,
+        timer: null,
+        urls: [
+          '🔒 github.com/signup',
+          '🔒 accounts.google.com/o/oauth2/auth',
+          '🔒 accounts.google.com/signin/oauth/consent'
+        ],
+        light: [true, false, false]
+      },
+      s9: {
+        count: 4,
+        step: 0,
+        timer: null,
+        urls: ['', '', '', ''],
+        light: [false, false, false, false]
+      },
+      s10: {
+        count: 4,
+        step: 0,
+        timer: null,
+        urls: [
+          '🔒 github.com',
+          '🔒 github.com/sdcode36?tab=repositories',
+          '🔒 github.com/new',
+          '🔒 github.com/sdcode36/myhero'
+        ],
+        light: [false, false, false, false]
+      },
+      s12: {
+        count: 4,
+        step: 0,
+        timer: null,
+        urls: [
+          '🔒 github.com/sdcode36/myhero/settings',
+          '🔒 github.com/sdcode36/myhero/settings/pages',
+          '🔒 github.com/sdcode36/myhero/settings/pages',
+          '🔒 https://s-gyver.github.io/myhero/'
+        ],
+        light: [false, false, false, false]
+      }
+    };
+
+    function setSimStep(simId, stepIdx) {
+      const cfg = simMeta[simId];
+      if (!cfg) return;
+      cfg.step = stepIdx;
+
+      document.querySelectorAll(`.step-item-btn[data-sim="${simId}"]`).forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === stepIdx);
+      });
+
+      document.querySelectorAll(`[data-sim-scene^="${simId}-"]`).forEach((sc, idx) => {
+        sc.classList.toggle('active', idx === stepIdx);
+      });
+
+      const urlEl = document.getElementById(`${simId}UrlBar`);
+      if (urlEl) urlEl.textContent = cfg.urls[stepIdx] || '';
+
+      const vpEl = document.getElementById(`${simId}Viewport`);
+      if (vpEl) vpEl.classList.toggle('light-mode-page', !!cfg.light[stepIdx]);
+
+      if (simId === 's3') {
+        const incogPill = document.getElementById('s3IncogPill');
+        if (incogPill) incogPill.classList.toggle('active-glow', stepIdx >= 1);
+      }
+    }
+
+    function toggleAutoPlay(simId) {
+      const cfg = simMeta[simId];
+      const btn = document.getElementById(`playBtn${simId.toUpperCase()}`);
+      if (!cfg || !btn) return;
+
+      if (cfg.timer) {
+        clearInterval(cfg.timer);
+        cfg.timer = null;
+        btn.textContent = '▶ เล่นแอนิเมชันอัตโนมัติ';
+        btn.classList.remove('playing');
+      } else {
+        btn.textContent = '❚❚ หยุดแอนิเมชัน';
+        btn.classList.add('playing');
+        cfg.timer = setInterval(() => {
+          const next = (cfg.step + 1) % cfg.count;
+          setSimStep(simId, next);
+        }, 2600);
+      }
+    }
+
+    function stopAllAutoPlays() {
+      Object.keys(simMeta).forEach((simId) => {
+        const cfg = simMeta[simId];
+        if (cfg.timer) {
+          clearInterval(cfg.timer);
+          cfg.timer = null;
+          const btn = document.getElementById(`playBtn${simId.toUpperCase()}`);
+          if (btn) {
+            btn.textContent = '▶ เล่นแอนิเมชันอัตโนมัติ';
+            btn.classList.remove('playing');
+          }
+        }
+      });
+      if (git6Timer) {
+        clearInterval(git6Timer);
+        git6Timer = null;
+        const gBtn = document.getElementById('playBtnGit6');
+        if (gBtn) {
+          gBtn.textContent = '▶ รันทีละคำสั่งอัตโนมัติ';
+          gBtn.classList.remove('playing');
+        }
+      }
+    }
+
+    // ===== Slide 6: Live Username Checker =====
+    function validateUsername(val) {
+      const input = document.getElementById('liveUnameInput');
+      const fb = document.getElementById('liveUnameFeedback');
+      const mockText = document.getElementById('mockUnameText');
+      const mockIcon = document.getElementById('mockUnameIcon');
+      const mockField = document.getElementById('mockUnameField');
+      const dashWelcome = document.getElementById('dashWelcomeUname');
+      const dashMenu = document.getElementById('dashMenuUname');
+
+      const trimmed = val;
+      const validPattern = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
+      const isOk = validPattern.test(trimmed);
+
+      if (mockText) mockText.textContent = trimmed || '...';
+
+      if (!trimmed) {
+        input.className = 'uname-input invalid';
+        fb.className = 'uname-feedback err';
+        fb.textContent = '✗ กรุณาพิมพ์ชื่อ Username อย่างน้อย 1 ตัวอักษร';
+        mockIcon.textContent = '✕';
+        mockIcon.style.color = '#CF222E';
+        mockField.style.borderColor = '#CF222E';
+        return;
+      }
+
+      if (isOk) {
+        input.className = 'uname-input valid';
+        fb.className = 'uname-feedback ok';
+        fb.textContent = `✓ "${trimmed}" ถูกต้องตามกติกา GitHub! ใช้ได้เลย`;
+        mockIcon.textContent = '✔';
+        mockIcon.style.color = '#1F883D';
+        mockField.style.borderColor = '#1F883D';
+        if (dashWelcome) dashWelcome.textContent = trimmed;
+        if (dashMenu) dashMenu.textContent = trimmed;
+      } else {
+        input.className = 'uname-input invalid';
+        fb.className = 'uname-feedback err';
+        if (/[\u0E00-\u0E7F]/.test(trimmed)) {
+          fb.textContent = '✗ ห้ามใช้ภาษาไทย ต้องเป็นภาษาอังกฤษ ตัวเลข หรือขีด (-) เท่านั้น';
+        } else if (/\s/.test(trimmed)) {
+          fb.textContent = '✗ ห้ามเว้นวรรคในชื่อ Username (ใช้ขีด - แทนได้)';
+        } else if (/^-|-$/.test(trimmed)) {
+          fb.textContent = '✗ ห้ามขึ้นต้นหรือลงท้ายด้วยขีดกลาง (-)';
+        } else {
+          fb.textContent = '✗ ใช้ได้เฉพาะภาษาอังกฤษ (a-z), ตัวเลข (0-9) และขีดกลางเดี่ยว (-)';
+        }
+        mockIcon.textContent = '✕';
+        mockIcon.style.color = '#CF222E';
+        mockField.style.borderColor = '#CF222E';
+      }
+    }
+
+    function tryPresetName(name) {
+      const input = document.getElementById('liveUnameInput');
+      if (input) {
+        input.value = name;
+        validateUsername(name);
+      }
+    }
+
+    // ===== Slide 8: Profile Menu & Mission Checklist =====
+    function toggleProfileMenu() {
+      const dd = document.getElementById('ghProfileDropdown');
+      if (dd) dd.classList.toggle('open');
+    }
+
+    function toggleMissionCheck(btn) {
+      btn.classList.toggle('checked');
+      const all = document.querySelectorAll('.check-item');
+      const checked = document.querySelectorAll('.check-item.checked');
+      const banner = document.getElementById('celebrateBanner');
+      if (banner) {
+        banner.classList.toggle('show', checked.length === all.length);
+      }
+    }
+
+    // ===== Slide 11: Interactive 6 Git Commands Terminal =====
+    const git6Steps = [
+      {
+        cmd: 'git init',
+        out: 'Initialized empty Git repository in C:/Users/student/Web/web creator/.git/',
+        ok: '✔ 6.1 เปิดระบบ Git ในโฟลเดอร์เรียบร้อย'
+      },
+      {
+        cmd: 'git add .',
+        out: 'Staged: index.html, images/valhein.png, images/rov-logo.png',
+        ok: '✔ 6.2 เลือกไฟล์ทั้งหมดเข้าตะกร้าเตรียมส่งแล้ว'
+      },
+      {
+        cmd: 'git commit -m "first commit"',
+        out: '[master (root-commit) 3ca9f97] first commit — 3 files changed',
+        ok: '✔ 6.3 บันทึกจุดเซฟแรกสำเร็จ!'
+      },
+      {
+        cmd: 'git branch -M main',
+        out: 'Branch renamed: master -> main',
+        ok: '✔ 6.4 เปลี่ยนชื่อ Branch หลักเป็น main แล้ว'
+      },
+      {
+        cmd: 'git remote add origin https://github.com/sdcode36/myhero.git',
+        out: 'Remote "origin" connected to GitHub repository.',
+        ok: '✔ 6.5 ผูกโฟลเดอร์กับ GitHub เรียบร้อย!'
+      },
+      {
+        cmd: 'git push -u origin main',
+        outLines: [
+          'Enumerating objects: 5, done.',
+          'Counting objects: 100% (5/5), done.',
+          'Delta compression using up to 16 threads',
+          'Compressing objects: 100% (3/3), done.',
+          'Writing objects: 100% (3/3), 310 bytes | 310.00 KiB/s, done.',
+          'Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)',
+          'remote: Resolving deltas: 100% (1/1), completed with 1 local object.',
+          'To https://github.com/sdcode36/myhero.git',
+          '   a8ece9d..c0c8d4c  main -> main',
+          "branch 'main' set up to track 'origin/main'."
+        ],
+        ok: '🚀 6.6 อัปโหลดขึ้น GitHub สำเร็จ 100%! (ขึ้นข้อความยาวๆ แบบนี้แปลว่าผ่านแล้ว!)'
+      }
+    ];
+
+    let git6Idx = 0;
+    let git6Timer = null;
+    let git6StreamTimers = [];
+
+    function clearGit6StreamTimers() {
+      git6StreamTimers.forEach(t => clearTimeout(t));
+      git6StreamTimers = [];
+    }
+
+    function runGit6Step(idx) {
+      clearGit6StreamTimers();
+      git6Idx = idx;
+      const cards = document.querySelectorAll('.git6-card');
+      cards.forEach((c, i) => {
+        c.classList.toggle('active', i === idx);
+        c.classList.toggle('done', i < idx);
+      });
+
+      const term = document.getElementById('git6TerminalOut');
+      if (!term) return;
+      let html = '';
+      for (let i = 0; i <= idx; i++) {
+        const st = git6Steps[i];
+        html += `<div class="term-line"><span class="term-prompt">C:\\Users\\student\\Web\\web creator&gt;</span> <span class="term-cmd">${st.cmd}</span></div>`;
+        if (st.outLines) {
+          if (i < idx) {
+            st.outLines.forEach(line => {
+              html += `<div class="term-out" style="white-space: pre-wrap;">${line}</div>`;
+            });
+          }
+        } else {
+          html += `<div class="term-out">${st.out}</div>`;
+        }
+        if (i === idx && !st.outLines) {
+          html += `<div class="term-ok">${st.ok}</div>`;
+        }
+      }
+      term.innerHTML = html;
+      term.scrollTop = term.scrollHeight;
+
+      const cur = git6Steps[idx];
+      if (cur && cur.outLines) {
+        cur.outLines.forEach((line, lineIdx) => {
+          const t = setTimeout(() => {
+            const div = document.createElement('div');
+            div.className = 'term-out';
+            div.style.whiteSpace = 'pre-wrap';
+            div.style.color = line.startsWith('To https://') || line.includes('main -> main') ? '#E6EDF3' : '#C9D1D9';
+            div.style.animation = 'scenePop 0.2s ease';
+            div.textContent = line;
+            term.appendChild(div);
+            term.scrollTop = term.scrollHeight;
+
+            if (lineIdx === cur.outLines.length - 1) {
+              const okDiv = document.createElement('div');
+              okDiv.className = 'term-ok';
+              okDiv.style.marginTop = '4px';
+              okDiv.textContent = cur.ok;
+              term.appendChild(okDiv);
+              term.scrollTop = term.scrollHeight;
+            }
+          }, (lineIdx + 1) * 140);
+          git6StreamTimers.push(t);
+        });
+      }
+    }
+
+    function resetGit6Terminal() {
+      stopAllAutoPlays();
+      runGit6Step(0);
+    }
+
+    function toggleGit6AutoRun() {
+      const btn = document.getElementById('playBtnGit6');
+      if (!btn) return;
+      if (git6Timer) {
+        clearInterval(git6Timer);
+        git6Timer = null;
+        btn.textContent = '▶ รันทีละคำสั่งอัตโนมัติ';
+        btn.classList.remove('playing');
+      } else {
+        btn.textContent = '❚❚ หยุดรัน';
+        btn.classList.add('playing');
+        runGit6Step(0);
+        git6Timer = setInterval(() => {
+          if (git6Idx < git6Steps.length - 1) {
+            runGit6Step(git6Idx + 1);
+          } else {
+            clearInterval(git6Timer);
+            git6Timer = null;
+            btn.textContent = '▶ รันใหม่อีกครั้ง';
+            btn.classList.remove('playing');
+          }
+        }, 1800);
+      }
+    }
+
+    function copyGitCmd(cmd, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'คัดลอกแล้ว!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      }
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>
